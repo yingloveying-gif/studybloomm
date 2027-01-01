@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-grad: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 55%, #fdf2f8 100%);
-      --card: rgba(255, 255, 255, 0.86);
+      --card: rgba(255, 255, 255, 0.88);
       --border: rgba(124, 58, 237, 0.16);
       --text: #221933;
       --muted: #64587d;
@@ -19,138 +19,69 @@
       --shadow: 0 10px 28px rgba(76, 29, 149, 0.08);
       --radius: 18px;
     }
-
     body.dark {
       --bg-grad: linear-gradient(135deg, #120f24 0%, #1b1536 55%, #241633 100%);
-      --card: rgba(31, 25, 58, 0.9);
+      --card: rgba(31, 25, 58, 0.92);
       --border: rgba(167, 139, 250, 0.24);
       --text: #f5f3ff;
       --muted: #b6aad4;
       --soft: rgba(167, 139, 250, 0.16);
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
-      background: var(--bg-grad);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: var(--bg-grad); color: var(--text); min-height: 100vh; }
     .wrap { display: flex; min-height: 100vh; max-width: 1440px; margin: 0 auto; }
-    .aside {
-      width: 248px; flex-shrink: 0; padding: 16px 12px;
-      background: var(--card); border-right: 1px solid var(--border);
-      position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 30;
-      transition: transform 0.2s ease;
-    }
-    .logo {
-      padding: 14px; border-radius: 16px; margin-bottom: 12px;
-      background: var(--soft); border: 1px solid var(--border);
-    }
+    .aside { width: 248px; flex-shrink: 0; padding: 16px 12px; background: var(--card); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 30; transition: transform 0.2s ease; }
+    .logo { padding: 14px; border-radius: 16px; margin-bottom: 12px; background: var(--soft); border: 1px solid var(--border); }
     .logo h1 { font-size: 1.12rem; }
     .logo p { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
     .group { font-size: 0.72rem; color: var(--muted); margin: 12px 10px 6px; text-transform: uppercase; }
-    .nav {
-      width: 100%; border: 0; background: transparent; color: var(--text);
-      text-align: left; padding: 9px 12px; border-radius: 11px; font-weight: 600;
-      cursor: pointer; margin-bottom: 3px; font-size: 0.9rem;
-    }
+    .nav { width: 100%; border: 0; background: transparent; color: var(--text); text-align: left; padding: 9px 12px; border-radius: 11px; font-weight: 600; cursor: pointer; margin-bottom: 3px; font-size: 0.9rem; }
     .nav:hover { background: var(--soft); }
     .nav.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
-
     .main { flex: 1; padding: 16px; min-width: 0; }
-    .bar {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-      padding: 12px 16px; border-radius: var(--radius); background: var(--card);
-      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 14px;
-    }
-    .menu-btn {
-      display: none; border: 1px solid var(--border); background: var(--soft);
-      color: var(--text); padding: 7px 11px; border-radius: 10px; font-weight: 700; cursor: pointer;
-    }
-    .mask { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 20; }
-
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 14px; }
+    .menu-btn { display: none; border: 1px solid var(--border); background: var(--soft); color: var(--text); padding: 7px 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 20; }
     .page { display: none; }
     .page.active { display: block; }
-
     .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
     .c4 { grid-column: span 4; }
     .c8 { grid-column: span 8; }
-    .c12 { grid-column: span 12; }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
     .grid .card { margin-bottom: 0; }
     .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .muted { color: var(--muted); font-size: 0.88rem; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-
-    input, select, textarea {
-      flex: 1; min-width: 120px; padding: 9px 12px; border-radius: 11px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.78); color: var(--text); font-size: 0.9rem;
-    }
-    body.dark input, body.dark select, body.dark textarea { background: rgba(18, 15, 36, 0.72); }
+    input, select, textarea { flex: 1; min-width: 120px; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border); background: rgba(255,255,255,0.82); color: var(--text); font-size: 0.9rem; }
+    body.dark input, body.dark select, body.dark textarea { background: rgba(18,15,36,0.75); }
     textarea { width: 100%; min-height: 76px; resize: vertical; }
-
-    .btn {
-      border: 0; padding: 8px 13px; border-radius: 11px; font-weight: 600; font-size: 0.85rem;
-      cursor: pointer; color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2));
-    }
+    .btn { border: 0; padding: 8px 13px; border-radius: 11px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-2)); }
     .btn.ghost { background: var(--soft); color: var(--text); border: 1px solid var(--border); }
     .btn.sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 9px; }
-
-    .tag {
-      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem;
-      font-weight: 600; background: var(--soft); color: var(--primary); margin-right: 6px;
-    }
-
-    .dial {
-      width: 108px; height: 108px; border-radius: 50%; border: 3px solid var(--primary);
-      position: relative; margin: 6px auto; background: var(--soft);
-    }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; background: var(--soft); color: var(--primary); margin-right: 6px; }
+    .dial { width: 108px; height: 108px; border-radius: 50%; border: 3px solid var(--primary); position: relative; margin: 6px auto; background: var(--soft); }
     .hand { position: absolute; left: 50%; bottom: 50%; transform-origin: bottom center; border-radius: 99px; }
     .h { width: 4px; height: 26px; background: var(--text); margin-left: -2px; }
     .m { width: 3px; height: 38px; background: var(--primary); margin-left: -1.5px; }
     .s { width: 2px; height: 44px; background: var(--primary-2); margin-left: -1px; }
-
     .roots { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
     .tiles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
-    .tile {
-      width: 34px; height: 38px; text-align: center; font-weight: 700; text-transform: uppercase;
-      border-radius: 9px; border: 1.5px solid var(--border);
-    }
+    .tile { width: 34px; height: 38px; text-align: center; font-weight: 700; text-transform: uppercase; border-radius: 9px; border: 1.5px solid var(--border); }
     .tile.pre { background: var(--soft); }
     .tile.ok { border-color: var(--ok); background: rgba(5,150,105,0.16); }
     .tile.bad { border-color: var(--bad); background: rgba(220,38,38,0.16); }
     .keys { display: flex; flex-wrap: wrap; gap: 5px; }
-    .key {
-      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-weight: 700; cursor: pointer;
-    }
-
+    .key { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; cursor: pointer; }
     .chat { max-height: 260px; overflow-y: auto; padding: 10px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
     .bubble { padding: 8px 12px; border-radius: 11px; margin-bottom: 8px; font-size: 0.9rem; line-height: 1.45; }
     .bubble.u { background: var(--soft); margin-left: 24px; }
     .bubble.a { background: rgba(147,51,234,0.14); margin-right: 24px; }
-
-    .item {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border); margin-bottom: 8px;
-    }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border); margin-bottom: 8px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .kpi { padding: 12px; border-radius: 12px; background: var(--soft); }
     .kpi strong { display: block; font-size: 1.3rem; color: var(--primary); }
-
-    .note-toast {
-      position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none;
-      padding: 10px 15px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 0.86rem;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: var(--shadow);
-    }
-
+    .note-toast { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; padding: 10px 15px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 0.86rem; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: var(--shadow); }
     @media (max-width: 960px) {
       .menu-btn { display: inline-block; }
       .aside { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
@@ -163,13 +94,9 @@
 <body>
   <div id="mask" class="mask" onclick="toggleNav(false)"></div>
   <div id="toast" class="note-toast"></div>
-
   <div class="wrap">
     <aside id="aside" class="aside">
-      <div class="logo">
-        <h1>My Life 🌷</h1>
-        <p id="sub">StudyBloom Personal OS</p>
-      </div>
+      <div class="logo"><h1>My Life 🌷</h1><p id="sub">StudyBloom Personal OS</p></div>
       <div class="group">Core</div>
       <button class="nav active" data-p="dash" onclick="openPage('dash', this)">Dashboard</button>
       <button class="nav" data-p="time" onclick="openPage('time', this)">时间与专注</button>
@@ -207,50 +134,27 @@
       <section id="dash" class="page active">
         <div class="grid" id="bento">
           <div class="card c4" data-w="clock" draggable="true">
-            <div class="head">
-              <h2>时钟</h2>
-              <div>
-                <button class="btn ghost sm" onclick="cycleSpan('clock')">宽窄</button>
-                <button class="btn ghost sm" onclick="toggleClock()">切换</button>
-              </div>
-            </div>
-            <div id="dig" style="font-size:1.8rem;font-weight:800;text-align:center;"></div>
-            <div id="ana" class="dial" style="display:none;">
-              <div id="hh" class="hand h"></div>
-              <div id="mh" class="hand m"></div>
-              <div id="sh" class="hand s"></div>
-            </div>
+            <div class="head"><h2>时钟</h2><div><button class="btn ghost sm" onclick="cycleSpan('clock')">宽窄</button><button class="btn ghost sm" onclick="toggleClock()">切换</button></div></div>
+            <div id="dig" style="font-size:1.8rem;font-weight:800;text-align:center;">--:--:--</div>
+            <div id="ana" class="dial" style="display:none;"><div id="hh" class="hand h"></div><div id="mh" class="hand m"></div><div id="sh" class="hand s"></div></div>
           </div>
-
           <div class="card c4" data-w="stats" draggable="true">
             <div class="head"><h2>学习概况</h2><button class="btn ghost sm" onclick="cycleSpan('stats')">宽窄</button></div>
             <p class="muted">待办完成率：<strong id="k-rate">0%</strong></p>
             <p class="muted">错题：<strong id="k-mistake">0</strong> · 错词：<strong id="k-word">0</strong></p>
             <p class="muted">测验得分：<strong id="k-exam">--</strong></p>
           </div>
-
           <div class="card c4" data-w="char" draggable="true">
             <div class="head"><h2>人物挂件</h2><button class="btn ghost sm" onclick="cycleSpan('char')">宽窄</button></div>
             <p id="w-char"><strong>沈星回</strong> · 独立记忆</p>
             <p class="muted" style="margin:6px 0;">本地模拟 · 仅限自有/授权素材</p>
             <button class="btn sm" onclick="openPage('ai')">打开空间</button>
           </div>
-
           <div class="card c8" data-w="todo" draggable="true">
-            <div class="head">
-              <h2>今日待办</h2>
-              <div>
-                <button class="btn ghost sm" onclick="cycleSpan('todo')">宽窄</button>
-                <button class="btn ghost sm" onclick="rollover()">顺延未完成</button>
-              </div>
-            </div>
-            <div class="row">
-              <input id="todo-in" placeholder="添加任务..." />
-              <button class="btn sm" onclick="addTodo()">添加</button>
-            </div>
+            <div class="head"><h2>今日待办</h2><div><button class="btn ghost sm" onclick="cycleSpan('todo')">宽窄</button><button class="btn ghost sm" onclick="rollover()">顺延未完成</button></div></div>
+            <div class="row"><input id="todo-in" placeholder="添加任务..." /><button class="btn sm" onclick="addTodo()">添加</button></div>
             <div id="todo-list"></div>
           </div>
-
           <div class="card c4" data-w="layout" draggable="true">
             <div class="head"><h2>卡片开关</h2><button class="btn ghost sm" onclick="resetBento()">重置</button></div>
             <div id="w-toggles"></div>
@@ -273,12 +177,7 @@
         </div>
         <div class="card">
           <h2>倒数日</h2>
-          <div class="row">
-            <input id="ev-name" placeholder="事件名称" />
-            <input id="ev-date" type="date" />
-            <select id="ev-rep"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option></select>
-            <button class="btn sm" onclick="addEv()">添加</button>
-          </div>
+          <div class="row"><input id="ev-name" placeholder="事件名称" /><input id="ev-date" type="date" /><select id="ev-rep"><option value="none">不重复</option><option value="daily">每天</option><option value="weekly">每周</option></select><button class="btn sm" onclick="addEv()">添加</button></div>
           <div id="ev-list"></div>
         </div>
       </section>
@@ -296,61 +195,31 @@
           </div>
           <div id="curr-box"></div>
         </div>
-
         <div class="card">
           <h2>随时新增章节</h2>
-          <div class="row">
-            <select id="c-key">
-              <option value="english">英文阶梯</option>
-              <option value="math">高一数学</option>
-              <option value="accounting">会计</option>
-              <option value="business">商业</option>
-              <option value="geography">地理</option>
-            </select>
-            <input id="c-stage" placeholder="章节名" />
-          </div>
+          <div class="row"><select id="c-key"><option value="english">英文阶梯</option><option value="math">高一数学</option><option value="accounting">会计</option><option value="business">商业</option><option value="geography">地理</option></select><input id="c-stage" placeholder="章节名" /></div>
           <textarea id="c-topics" placeholder="每行一条重点、公式或 5 分钟试做提示"></textarea>
           <button class="btn sm" style="margin-top:8px;" onclick="addCurr()">保存章节</button>
         </div>
-
         <div class="card">
           <h2>互动测验与加题</h2>
           <div id="quiz-box"></div>
-          <div class="row" style="margin-top:8px;">
-            <button class="btn sm" onclick="scoreQuiz()">提交评分</button>
-            <button class="btn ghost sm" onclick="drawQuiz(true)">模拟考试</button>
-          </div>
+          <div class="row" style="margin-top:8px;"><button class="btn sm" onclick="scoreQuiz()">提交评分</button><button class="btn ghost sm" onclick="drawQuiz(true)">模拟考试</button></div>
           <div id="quiz-out" class="muted"></div>
-          <div class="row" style="margin-top:10px;">
-            <select id="q-type"><option value="mcq">选择</option><option value="tf">判断</option><option value="fill">填空</option></select>
-            <input id="q-text" placeholder="题干" />
-            <input id="q-opts" placeholder="选项(A/B)" />
-            <input id="q-ans" placeholder="答案(0/1或文本)" />
-            <button class="btn sm" onclick="addQuiz()">+ 题库</button>
-          </div>
+          <div class="row" style="margin-top:10px;"><select id="q-type"><option value="mcq">选择</option><option value="tf">判断</option><option value="fill">填空</option></select><input id="q-text" placeholder="题干" /><input id="q-opts" placeholder="选项(A/B)" /><input id="q-ans" placeholder="答案(0/1或文本)" /><button class="btn sm" onclick="addQuiz()">+ 题库</button></div>
         </div>
-
         <div class="card"><h2>错题本</h2><div id="mistake-box"></div></div>
       </section>
 
       <section id="vocab" class="page">
         <div class="card">
           <h2>词根库</h2>
-          <div class="row">
-            <input id="r-name" placeholder="词根，如 struct = 建" />
-            <input id="r-words" placeholder="词:义;词:义" />
-            <button class="btn sm" onclick="addRoot()">+ 词根</button>
-          </div>
+          <div class="row"><input id="r-name" placeholder="词根，如 struct = 建" /><input id="r-words" placeholder="词:义;词:义" /><button class="btn sm" onclick="addRoot()">+ 词根</button></div>
           <div id="roots-box" class="roots"></div>
         </div>
         <div class="card">
           <h2>拼字练习</h2>
-          <div class="row">
-            <select id="ratio" onchange="drawWords()"><option value="0.2">20%</option><option value="0.35" selected>35%</option><option value="0.5">50%</option><option value="0">0%</option></select>
-            <button class="btn sm" onclick="drawWords()">换一组</button>
-            <button class="btn ghost sm" onclick="hintWord()">提示</button>
-            <button class="btn ghost sm" onclick="checkWords()">检查</button>
-          </div>
+          <div class="row"><select id="ratio" onchange="drawWords()"><option value="0.2">20%</option><option value="0.35" selected>35%</option><option value="0.5">50%</option><option value="0">0%</option></select><button class="btn sm" onclick="drawWords()">换一组</button><button class="btn ghost sm" onclick="hintWord()">提示</button><button class="btn ghost sm" onclick="checkWords()">检查</button></div>
           <div id="word-box"></div>
           <div id="keys" class="keys"></div>
         </div>
@@ -359,11 +228,7 @@
       <section id="notes" class="page">
         <div class="card">
           <h2>课程链接与笔记</h2>
-          <div class="row">
-            <input id="n-subj" placeholder="科目" />
-            <input id="n-title" placeholder="标题" />
-            <input id="n-link" placeholder="链接（可选）" />
-          </div>
+          <div class="row"><input id="n-subj" placeholder="科目" /><input id="n-title" placeholder="标题" /><input id="n-link" placeholder="链接（可选）" /></div>
           <textarea id="n-body" placeholder="5分钟试做 / 单行提示 / 错因归因 / 完整步骤"></textarea>
           <button class="btn sm" style="margin-top:8px;" onclick="addNote()">保存</button>
         </div>
@@ -371,42 +236,12 @@
       </section>
 
       <section id="life" class="page">
-        <div class="card">
-          <h2>习惯打卡</h2>
-          <div class="row"><input id="h-in" placeholder="习惯名称" /><button class="btn sm" onclick="addHabit()">+ 习惯</button></div>
-          <div id="h-list"></div>
-        </div>
-        <div class="card">
-          <h2>情绪日记</h2>
-          <div class="row">
-            <select id="m-val"><option>开心</option><option>平静</option><option>疲惫</option><option>焦虑</option></select>
-            <input id="m-in" placeholder="今天的心情" />
-            <button class="btn sm" onclick="addMood()">记录</button>
-          </div>
-          <div id="m-list"></div>
-        </div>
+        <div class="card"><h2>习惯打卡</h2><div class="row"><input id="h-in" placeholder="习惯名称" /><button class="btn sm" onclick="addHabit()">+ 习惯</button></div><div id="h-list"></div></div>
+        <div class="card"><h2>情绪日记</h2><div class="row"><select id="m-val"><option>开心</option><option>平静</option><option>疲惫</option><option>焦虑</option></select><input id="m-in" placeholder="今天的心情" /><button class="btn sm" onclick="addMood()">记录</button></div><div id="m-list"></div></div>
       </section>
 
-      <section id="health" class="page">
-        <div class="card">
-          <h2>健康与经期（独立存储）</h2>
-          <div class="row"><input id="c-date" type="date" /><input id="c-note" placeholder="备注" /><button class="btn sm" onclick="addCycle()">保存</button></div>
-          <div id="c-list"></div>
-        </div>
-      </section>
-
-      <section id="goals" class="page">
-        <div class="card">
-          <h2>目标 / 财务 / 阅读</h2>
-          <div class="row">
-            <select id="g-type"><option>目标</option><option>财务</option><option>阅读</option><option>兴趣</option></select>
-            <input id="g-in" placeholder="内容" />
-            <button class="btn sm" onclick="addGoal()">添加</button>
-          </div>
-          <div id="g-list"></div>
-        </div>
-      </section>
-
+      <section id="health" class="page"><div class="card"><h2>健康与经期（独立存储）</h2><div class="row"><input id="c-date" type="date" /><input id="c-note" placeholder="备注" /><button class="btn sm" onclick="addCycle()">保存</button></div><div id="c-list"></div></div></section>
+      <section id="goals" class="page"><div class="card"><h2>目标 / 财务 / 阅读</h2><div class="row"><select id="g-type"><option>目标</option><option>财务</option><option>阅读</option><option>兴趣</option></select><input id="g-in" placeholder="内容" /><button class="btn sm" onclick="addGoal()">添加</button></div><div id="g-list"></div></div></section>
       <section id="report" class="page"><div class="card"><h2>每周报告</h2><div id="rep-box" class="muted"></div></div></section>
 
       <section id="ai" class="page">
@@ -419,11 +254,36 @@
             <select id="char-mode" onchange="save()"><option value="standee">原版立绘标签</option><option value="chibi">Q版标签</option><option value="custom">本地图</option></select>
             <input type="file" accept="image/*" onchange="pickImg(this)" style="max-width:200px;" />
           </div>
-          <div class="row">
-            <button class="btn ghost sm" onclick="sayQuick('早安')">早安</button>
-            <button class="btn ghost sm" onclick="sayQuick('5分钟试做卡住了')">卡题陪练</button>
-            <button class="btn ghost sm" onclick="sayQuick('晚安，准备休息')">晚安</button>
-          </div>
+          <div class="row"><button class="btn ghost sm" onclick="sayQuick('早安')">早安</button><button class="btn ghost sm" onclick="sayQuick('5分钟试做卡住了')">卡题陪练</button><button class="btn ghost sm" onclick="sayQuick('晚安，准备休息')">晚安</button></div>
           <div id="char-pic" class="muted" style="margin-bottom:8px;"></div>
           <div id="chat" class="chat"></div>
-          <div class="row"><input id="chat-in" placeholder="说点什么..." /
+          <div class="row"><input id="chat-in" placeholder="说点什么..." /><button class="btn sm" onclick="sendChat()">发送</button></div>
+        </div>
+      </section>
+
+      <section id="data" class="page">
+        <div class="card">
+          <h2>备份与恢复</h2>
+          <div id="kpis" class="kpis"></div>
+          <div class="row"><button class="btn sm" onclick="exportJson()">导出 JSON</button><input type="file" accept=".json" onchange="importJson(this)" style="max-width:220px;" /><button class="btn ghost sm" onclick="snapLegacy()">备份旧 studybloom</button></div>
+          <div id="d-log" class="muted"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const KEY = 'mylife_safe_v2';
+    const HKEY = 'mylife_safe_health_v2';
+    const currBase = {
+      english: { name: '英文阶梯', stages: [{ stage: '词根与语法', topics: ['先稳高频词根与时态线索', '从短句拼字过渡到长难句'] }] },
+      math: { name: '高一数学 Chp 1', stages: [{ stage: '4 步 SOP', topics: ['5分钟试做 → 单行提示 → 错因归因 → 完整步骤'] }] },
+      accounting: { name: '会计', stages: [{ stage: '高一 Chp 1–12', topics: ['组织类型、SOPL/SOFP、复式记账、期末调整'] }] },
+      business: { name: '商业', stages: [{ stage: 'Chp 1', topics: ['组织形式 ≠ 商业活动'] }] },
+      geography: { name: '地理', stages: [{ stage: '待补充', topics: ['可随时新增章节与错题归因'] }] }
+    };
+    const initState = {
+      lang: 'zh', dark: false, analog: false, lastBackup: '', subj: 'english',
+      hidden: [], order: ['clock', 'stats', 'char', 'todo', 'layout'],
+      spans: { clock: 'c4', stats: 'c4', char: 'c4', todo: 'c8', layout: 'c4' },
+      t
