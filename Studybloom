@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBloom 学习花园 🌷</title>
+  <style>
+    :root {
+      --pink: #ffb7d5;
+      --pink-soft: #fff0f6;
+      --purple: #d8c2ff;
+      --purple-soft: #f5f0ff;
+      --mint: #b8f2e6;
+      --mint-soft: #effffb;
+      --cream: #fff3b0;
+      --cream-soft: #fffdf0;
+      --text: #4a3f55;
+      --muted: #7a6d85;
+      --white: #ffffff;
+      --shadow: 0 8px 24px rgba(176, 142, 204, 0.16);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, var(--pink-soft) 0%, transparent 40%),
+        radial-gradient(circle at 90% 15%, var(--purple-soft) 0%, transparent 40%),
+        radial-gradient(circle at 15% 85%, var(--mint-soft) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, var(--cream-soft) 0%, transparent 45%),
+        #fdf9ff;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffe3ee, #ece0ff, #dcfff5);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    nav button {
+      border: none;
+      background: var(--white);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(176, 142, 204, 0.14);
+      transition: all 0.2s ease;
+    }
+    nav button.active {
+      background: linear-gradient(135deg, #ff9ec4, #c5a3ff);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .page { display: none; animation: fadeIn 0.25s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: rgba(255,255,255,0.92);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.9);
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.2rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .card h3 { font-size: 1.05rem; margin: 10px 0 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .b-pink { background: #ffe4ef; color: #b54572; }
+    .b-purple { background: #efe6ff; color: #6e45b5; }
+    .b-mint { background: #dafbf2; color: #267d6a; }
+    .b-cream { background: #fff4c2; color: #8c6d1f; }
+
+    .progress-wrap {
+      background: #f1e9f7;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9ec4, #c5a3ff, #7ce8d0);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .lang-box {
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .lang-zh { background: var(--pink-soft); }
+    .lang-en { background: var(--purple-soft); }
+    .lang-bm { background: var(--mint-soft); }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    input, select {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #e4d8f2;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #c5a3ff; }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #ff9ec4, #c5a3ff);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+    .btn-mint { background: linear-gradient(135deg, #74d9c3, #5bc0be); }
+    .btn-del { background: #ffccd5; color: #9e2a47; }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #faf6ff;
+      margin-bottom: 8px;
+    }
+    .task-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .task-item input[type="checkbox"] { flex: none; min-width: 18px; width: 18px; height: 18px; accent-color: #c5a3ff; }
+    .task-done { text-decoration: line-through; color: #a094ad; }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      border: 1.5px solid #e7dcf5;
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .quiz-opt:hover { background: var(--purple-soft); }
+    .quiz-opt.correct { background: #dafbf2; border-color: #4dc4a8; color: #1c6b58; }
+    .quiz-opt.wrong { background: #ffe4ef; border-color: #ff8fb8; color: #9c2b59; }
+
+    .result-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--cream-soft);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 24px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌷 StudyBloom 学习花园 ✨</h1>
+      <p>让学习像花朵一样慢慢成长 · Senior 1–3 高中三语综合学习平台</p>
+    </header>
+
+    <nav>
+      <button class="active" onclick="showPage('home', this)">🏡 总览花园</button>
+      <button onclick="showPage('courses', this)">📚 课程中心</button>
+      <button onclick="showPage('plan', this)">📅 每日计划</button>
+      <button onclick="showPage('quiz', this)">✏️ 互动练习</button>
+      <button onclick="showPage('mistakes', this)">📖 错题本</button>
+    </nav>
+
+    <!-- 总览页 -->
+    <section id="home" class="page active">
+      <div class="grid">
+        <div class="card">
+          <h2>🌸 今日任务进度</h2>
+          <p id="home-task-text">已完成 0 / 0 项任务</p>
+          <div class="progress-wrap"><div id="home-progress-bar" class="progress-bar"></div></div>
+          <p id="home-rate" style="color:var(--muted); font-size:0.9rem;">完成率：0%</p>
+        </div>
+        <div class="card">
+          <h2>⭐ 练习统计</h2>
+          <p>累计答题：<strong id="stat-total">0</strong> 题</p>
+          <p style="margin-top:6px;">答对题数：<strong id="stat-correct">0</strong> 题</p>
+          <p style="margin-top:6px;">待复习错题：<strong id="stat-mistakes">0</strong> 题</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>✨ 快速开始</h2>
+        <span class="badge b-pink">Senior 1–3</span>
+        <span class="badge b-purple">中文 / English / BM</span>
+        <span class="badge b-mint">本地自动保存</span>
+        <span class="badge b-cream">SPM / UEC 备考方向</span>
+        <p style="margin-top:10px; line-height:1.6; color:var(--muted);">
+          点击上方导航栏即可切换模块。所有添加的每日计划、练习统计与错题记录都会自动保存在你的浏览器里，刷新页面也不会丢失！
+        </p>
+      </div>
+    </section>
+
+    <!-- 课程中心（中英马三语） -->
+    <section id="courses" class="page">
+      <div class="card">
+        <h2>📚 课程中心（中英马三语示例）</h2>
+        <span class="badge b-pink">Senior 1</span>
+        <span class="badge b-purple">数学 Mathematics</span>
+        <h3>一元二次方程 Quadratic Equation</h3>
+        <div class="lang-box lang-zh">
+          <strong>中文解释：</strong> 一元二次方程的标准形式是 ax² + bx + c = 0（其中 a ≠ 0）。可以使用因式分解、配方法或求根公式来求解。
+        </div>
+        <div class="lang-box lang-en">
+          <strong>English explanation:</strong> The standard form of a quadratic equation is ax² + bx + c = 0 (where a ≠ 0). It can be solved by factorization, completing the square, or the quadratic formula.
+        </div>
+        <div class="lang-box lang-bm">
+          <strong>Penerangan Bahasa Melayu:</strong> Bentuk am persamaan kuadratik ialah ax² + bx + c = 0 (dengan a ≠ 0). Ia boleh diselesaikan melalui pemfaktoran, penyempurnaan kuasa dua, atau rumus kuadratik.
+        </div>
+      </div>
+      <div class="card">
+        <h2>🧪 即将扩充科目</h2>
+        <p style="color:var(--muted); line-height:1.6;">
+          你可以随时在这里继续添加 Senior 1、Senior 2、Senior 3 的华文、English、Bahasa Melayu、高级数学、物理、化学、生物、历史、地理与会计笔记。
+        </p>
+      </div>
+    </section>
+
+    <!-- 每日计划 -->
+    <section id="plan" class="page">
+      <div class="card">
+        <h2>📅 添加今日学习任务</h2>
+        <div class="form-row">
+          <select id="task-subject">
+            <option value="数学">数学 Math</option>
+            <option value="华文">华文 Chinese</option>
+            <option value="English">English</option>
+            <option value="Bahasa Melayu">Bahasa Melayu</option>
+            <option value="科学">科学 Science</option>
+            <option value="历史">历史 History</option>
+          </select>
+          <input id="task-input" type="text" placeholder="输入学习内容，如：完成第1章练习5题" />
+          <input id="task-time" type="number" min="5" placeholder="预计分钟(如30)" style="max-width:150px;" />
+          <button class="btn" onclick="addTask()">+ 添加任务</button>
+        </div>
+        <div id="task-list"></div>
+      </div>
+    </section>
+
+    <!-- 互动练习 -->
+    <section id="quiz" class="page">
+      <div class="card">
+        <h2>✏️ 互动练习（自动评分 + 错题收集）</h2>
+        <span class="badge b-purple" id="quiz-subject">数学</span>
+        <span class="badge b-mint" id="quiz-index">第 1 / 3 题</span>
+        <h3 id="quiz-question" style="margin:12px 0;"></h3>
+        <div id="quiz-options"></div>
+        <div id="quiz-result" class="result-box" style="display:none;"></div>
+        <button class="btn" style="margin-top:12px;" onclick="nextQuestion()">下一题 ➜</button>
+      </div>
+    </section>
+
+    <!-- 错题本 -->
+    <section id="mistakes" class="page">
+      <div class="card">
+        <h2>📖 我的错题本</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">在「互动练习」中答错的题目会自动收录到这里，掌握后可点击标记完成。</p>
+        <div id="mistake-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      🌷 StudyBloom 学习花园 · 免费托管于 GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // 本地存储读取与保存
+    const state = JSON.parse(localStorage.getItem('studybloom_data')) || {
+      tasks: [
+        { id: 1, subject: '数学', text: '复习一元二次方程标准形式', time: 20, done: false }
+      ],
+      total: 0,
+      correct: 0,
+      mistakes: []
+    };
+
+    function save() {
+      localStorage.setItem('studybloom_data', JSON.stringify(state));
+      renderAll();
+    }
+
+    function showPage(id, btn) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    // 每日计划
+    function addTask() {
+      const subject = document.getElementById('task-subject').value;
+      const text = document.getElementById('task-input').value.trim();
+      const time = document.getElementById('task-time').value || 30;
+      if (!text) return;
+      state.tasks.push({ id: Date.now(), subject, text, time, done: false });
+      document.getElementById('task-input').value = '';
+      save();
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      save();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      save();
+    }
+
+    // 互动题库
+    const questions = [
+      {
+        subject: '数学 Math',
+        q: '一元二次方程 ax² + bx + c = 0 中，哪个系数不能等于 0？',
+        options: ['a', 'b', 'c', 'a 和 b 都不能'],
+        answer: 0,
+        exp: '如果 a = 0，x² 项会消失，方程就会变成一元一次方程，所以必须满足 a ≠ 0。'
+      },
+      {
+        subject: 'English',
+        q: 'Choose the correct sentence:',
+        options: ['She go to school every day.', 'She goes to school every day.', 'She going to school every day.', 'She gone to school every day.'],
+        answer: 1,
+        exp: '第三人称单数 She 在一般现在时中，动词需要加 -s/-es，所以用 goes。'
+      },
+      {
+        subject: 'Bahasa Melayu',
+        q: 'Pilih imbuhan yang betul: Ali ____ buku di perpustakaan.',
+        options: ['bacaan', 'membaca', 'dibacakan', 'pembaca'],
+        answer: 1,
+        exp: '句意为“阿里在图书馆看书”，主动动作应使用动词 membaca。'
+      }
+    ];
+    let qIdx = 0;
+    let answered = false;
+
+    function renderQuiz() {
+      const item = questions[qIdx];
+      document.getElementById('quiz-subject').textContent = item.subject;
+      document.getElementById('quiz-index').textContent = `第 ${qIdx + 1} / ${questions.length} 题`;
+      document.getElementById('quiz-question').textContent = item.q;
+      const box = document.getElementById('quiz-options');
+      box.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        b.onclick = () => checkAnswer(i, b);
+        box.appendChild(b);
+      });
+      document.getElementById('quiz-result').style.display = 'none';
+      answered = false;
+    }
+
+    function checkAnswer(idx, btn) {
+      if (answered) return;
+      answered = true;
+      const item = questions[qIdx];
+      state.total += 1;
+      const res = document.getElementById('quiz-result');
+      res.style.display = 'block';
+      if (idx === item.answer) {
+        btn.classList.add('correct');
+        state.correct += 1;
+        res.innerHTML = `<strong>🎉 回答正确！</strong><br>${item.exp}`;
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.quiz-opt')[item.answer].classList.add('correct');
+        res.innerHTML = `<strong>💡 再想想哦，正确答案是：${item.options[item.answer]}</strong><br>${item.exp}`;
+        if (!state.mistakes.some(m => m.q === item.q)) {
+          state.mistakes.push({
+            id: Date.now(),
+            subject: item.subject,
+            q: item.q,
+            wrong: item.options[idx],
+            correct: item.options[item.answer],
+            exp: item.exp
+          });
+        }
+      }
+      save();
+    }
+
+    function nextQuestion() {
+      qIdx = (qIdx + 1) % questions.length;
+      renderQuiz();
+    }
+
+    function removeMistake(id) {
+      state.mistakes = state.mistakes.filter(m => m.id !== id);
+      save();
+    }
+
+    function renderAll() {
+      const doneCount = state.tasks.filter(t => t.done).length;
+      const totalCount = state.tasks.length;
+      const rate = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      document.getElementById('home-task-text').textContent = `已完成 ${doneCount} / ${totalCount} 项任务`;
+      document.getElementById('home-progress-bar').style.width = `${rate}%`;
+      document.getElementById('home-rate').textContent = `完成率：${rate}%`;
+      document.getElementById('stat-total').textContent = state.total;
+      document.getElementById('stat-correct').textContent = state.correct;
+      document.getElementById('stat-mistakes').textContent = state.mistakes.length;
+
+      const list = document.getElementById('task-list');
+      list.innerHTML = state.tasks.length ? '' : '<p style="color:var(--muted);">还没有任务，快来添加今天的第一个学习计划吧！</p>';
+      state.tasks.forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'task-item';
+        div.innerHTML = `
+          <div class="task-left">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
+            <div>
+              <span class="badge b-purple">${t.subject}</span>
+              <span class="${t.done ? 'task-done' : ''}">${t.text}</span>
+              <small style="color:var(--muted); margin-left:6px;">(${t.time}分钟)</small>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-del" onclick="deleteTask(${t.id})">删除</button>
+        `;
+        list.appendChild(div);
+      });
+
+      const mList = document.getElementById('mistake-list');
+      mList.innerHTML = state.mistakes.length ? '' : '<p style="color:var(--muted);">太棒了，目前没有待复习的错题！🌷</p>';
+      state.mistakes.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.style.background = '#fff7fa';
+        div.innerHTML = `
+          <span class="badge b-pink">${m.subject}</span>
+          <h3>${m.q}</h3>
+          <p style="font-size:0.9rem; margin:6px 0;">你的答案：<span style="color:#b54572;">${m.wrong}</span> ｜ 正确答案：<span style="color:#267d6a;"><strong>${m.correct}</strong></span></p>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">解析：${m.exp}</p>
+          <button class="btn btn-sm btn-mint" onclick="removeMistake(${m.id})">✓ 我已掌握</button>
+        `;
+        mList.appendChild(div);
+      });
+    }
+
+    renderQuiz();
+    renderAll();
+  </script>
+</body>
+</html>
