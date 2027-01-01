@@ -6,12 +6,11 @@
   <title>My Life 🌷 | StudyBloom</title>
   <style>
     :root {
-      --bg: #eef2ff;
       --bg-grad: radial-gradient(circle at 12% 12%, #dbe4ff 0%, transparent 45%),
                  radial-gradient(circle at 88% 18%, #e5dbff 0%, transparent 45%),
                  radial-gradient(circle at 50% 95%, #f3d9fa 0%, transparent 50%),
                  #f5f7ff;
-      --card: rgba(255, 255, 255, 0.80);
+      --card: rgba(255, 255, 255, 0.82);
       --card-border: rgba(139, 92, 246, 0.18);
       --text: #241b35;
       --muted: #65597d;
@@ -28,7 +27,7 @@
       --bg-grad: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
                  radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
                  #0d0b18;
-      --card: rgba(26, 22, 48, 0.84);
+      --card: rgba(26, 22, 48, 0.85);
       --card-border: rgba(167, 139, 250, 0.24);
       --text: #f3efff;
       --muted: #b2a7cc;
@@ -106,9 +105,9 @@
     .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     input, select, textarea {
       flex: 1; min-width: 130px; padding: 9px 12px; border-radius: 12px;
-      border: 1px solid var(--card-border); background: rgba(255,255,255,0.72); color: var(--text); font-size: 0.9rem;
+      border: 1px solid var(--card-border); background: rgba(255,255,255,0.75); color: var(--text); font-size: 0.9rem;
     }
-    body.dark input, body.dark select, body.dark textarea { background: rgba(15,13,29,0.68); }
+    body.dark input, body.dark select, body.dark textarea { background: rgba(15,13,29,0.7); }
     textarea { width: 100%; min-height: 76px; resize: vertical; }
 
     .btn {
@@ -132,6 +131,7 @@
     .hand.min { width: 3px; height: 40px; background: var(--primary); margin-left: -1.5px; }
     .hand.sec { width: 2px; height: 46px; background: var(--primary-2); margin-left: -1px; }
 
+    .roots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .tiles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
     .tile {
       width: 34px; height: 38px; text-align: center; font-weight: 700; text-transform: uppercase;
@@ -147,10 +147,10 @@
     }
 
     .chat-box {
-      max-height: 260px; overflow-y: auto; padding: 10px;
+      max-height: 270px; overflow-y: auto; padding: 10px;
       border-radius: 14px; border: 1px solid var(--card-border); margin-bottom: 10px;
     }
-    .msg { padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 0.9rem; }
+    .msg { padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 0.9rem; line-height: 1.45; }
     .msg.user { background: var(--accent-soft); margin-left: 24px; }
     .msg.ai { background: rgba(168,85,247,0.14); margin-right: 24px; }
 
@@ -158,6 +158,9 @@
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       padding: 9px 12px; border-radius: 12px; border: 1px solid var(--card-border); margin-bottom: 8px;
     }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { padding: 12px; border-radius: 14px; background: var(--accent-soft); }
+    .kpi strong { display: block; font-size: 1.35rem; color: var(--primary); }
 
     .toast {
       position: fixed; right: 18px; bottom: 18px; z-index: 60;
@@ -223,6 +226,10 @@
 
       <!-- 1. Bento Dashboard -->
       <section id="dashboard" class="section active">
+        <div class="card" style="margin-bottom:14px;">
+          <span class="pill">Life OS 五层闭环</span>
+          <span class="muted">决策（目标）→ 监控（指标/倒计时）→ 周计划（顺延）→ 执行（5分钟试做/拼字）→ 记录与复盘</span>
+        </div>
         <div class="bento" id="bento-grid">
           <div class="card span-4" data-widget="clock" draggable="true">
             <div class="card-head">
@@ -295,9 +302,9 @@
             <button class="btn sm" onclick="startPomo()">开始</button>
             <button class="btn ghost sm" onclick="pausePomo()">暂停</button>
             <button class="btn ghost sm" onclick="resetPomo()">重置</button>
-            <button class="btn ghost sm" onclick="sendReminder('早安','新的一天，先完成 5 分钟试做。')">早安提醒</button>
-            <button class="btn ghost sm" onclick="sendReminder('休息','离开屏幕喝口水、活动肩膀。')">休息提醒</button>
-            <button class="btn ghost sm" onclick="sendReminder('晚安','今天已经很努力了，准备休息。')">晚安提醒</button>
+            <button class="btn ghost sm" onclick="sendReminder('早安','先完成 5 分钟试做，再看解析。')">早安提醒</button>
+            <button class="btn ghost sm" onclick="sendReminder('休息','离开屏幕喝水、放松眼睛。')">休息提醒</button>
+            <button class="btn ghost sm" onclick="sendReminder('晚安','今天已很努力，准备休息。')">晚安提醒</button>
           </div>
         </div>
         <div class="card">
@@ -319,13 +326,14 @@
       <!-- 3. StudyBloom 学习中心 -->
       <section id="study" class="section">
         <div class="card">
-          <h2>🎓 课程中心（会计 / 商业 / 地理 / 高一数学）</h2>
+          <h2>🎓 内置完整课程包（英文阶梯 / 高一数学 / 会计 / 商业 / 地理）</h2>
           <p class="muted" id="trilingual-sample">CN: 一元二次方程 | EN: Quadratic Equation | BM: Persamaan Kuadratik</p>
           <div class="row" style="margin-top:8px;">
-            <button class="btn ghost sm" onclick="renderCurriculum('accounting')">会计</button>
-            <button class="btn ghost sm" onclick="renderCurriculum('business')">商业</button>
-            <button class="btn ghost sm" onclick="renderCurriculum('geography')">地理</button>
-            <button class="btn ghost sm" onclick="renderCurriculum('math')">高一数学</button>
+            <button class="btn ghost sm" onclick="renderCurriculum('english')">英文基础阶梯</button>
+            <button class="btn ghost sm" onclick="renderCurriculum('math')">高一数学第1章</button>
+            <button class="btn ghost sm" onclick="renderCurriculum('accounting')">会计 Accounting</button>
+            <button class="btn ghost sm" onclick="renderCurriculum('business')">商业 Business</button>
+            <button class="btn ghost sm" onclick="renderCurriculum('geography')">地理 Geography</button>
           </div>
           <div id="curriculum-box"></div>
         </div>
@@ -334,10 +342,11 @@
           <h3>➕ 随时新增课程 / 章节</h3>
           <div class="row">
             <select id="new-subj-key">
+              <option value="english">英文基础阶梯</option>
+              <option value="math">高一数学 Math</option>
               <option value="accounting">会计 Accounting</option>
               <option value="business">商业 Business</option>
               <option value="geography">地理 Geography</option>
-              <option value="math">高一数学 Math</option>
             </select>
             <input id="new-stage-name" placeholder="阶段/章节，如：高一 Stage 3 (Chp 6–9)" />
           </div>
@@ -381,13 +390,13 @@
       <!-- 4. 词根背词 + 拼字 -->
       <section id="vocab" class="section">
         <div class="card">
-          <h2>🌱 词根词缀库</h2>
+          <h2>🌱 词根词缀库（点「用这组拼字」直接联动）</h2>
           <div class="row">
             <input id="new-root-name" placeholder="词根，如：struct = 建造" />
             <input id="new-root-words" placeholder="词:释义;词:释义，如：construct:建造;structure:结构" />
             <button class="btn sm" onclick="addRootGroup()">+ 词根</button>
           </div>
-          <div id="roots-box"></div>
+          <div id="roots-box" class="roots-grid"></div>
         </div>
         <div class="card">
           <h2>🧩 拼字填词（WordCross 风格）</h2>
@@ -413,708 +422,4 @@
           <h2>🎬 课程链接、YouTube 嵌入与笔记</h2>
           <div class="row">
             <input id="res-subject" placeholder="科目（如：高一数学 / 会计）" />
-            <input id="res-title" placeholder="标题" />
-            <input id="res-yt" placeholder="YouTube 链接或视频 ID（可选）" />
-          </div>
-          <textarea id="res-note" placeholder="笔记 / 5分钟试做 / 单行提示 / 错因归因 / 完整步骤..."></textarea>
-          <button class="btn sm" style="margin-top:8px;" onclick="addResource()">保存资源</button>
-        </div>
-        <div id="res-list"></div>
-      </section>
-
-      <!-- 6. 日常/待办/习惯/情绪 -->
-      <section id="life" class="section">
-        <div class="card">
-          <h2>✅ 待办与习惯打卡</h2>
-          <div class="row">
-            <input id="habit-name" placeholder="习惯名称（如：早起/练琴）" />
-            <button class="btn sm" onclick="addHabit()">+ 习惯</button>
-          </div>
-          <div id="habit-list"></div>
-        </div>
-        <div class="card">
-          <h2>🌤️ 情绪日记</h2>
-          <div class="row">
-            <select id="mood-val">
-              <option value="开心">开心</option>
-              <option value="平静">平静</option>
-              <option value="疲惫">疲惫</option>
-              <option value="焦虑">焦虑</option>
-            </select>
-            <input id="mood-note" placeholder="写一句今天的心情..." />
-            <button class="btn sm" onclick="addMood()">记录</button>
-          </div>
-          <div id="mood-list"></div>
-        </div>
-      </section>
-
-      <!-- 7. 健康与经期管理 -->
-      <section id="health" class="section">
-        <div class="card">
-          <h2>🩺 健康与经期管理（本地独立隔离区）</h2>
-          <p class="muted">提示：经期与健康记录独立存储在本地隔离键中，云端同步时需单独开启并绑定 user_id + RLS。</p>
-          <div class="row" style="margin-top:8px;">
-            <input id="cycle-date" type="date" />
-            <input id="cycle-note" placeholder="症状/睡眠/饮水备注" />
-            <button class="btn sm" onclick="addCycle()">保存记录</button>
-          </div>
-          <div id="cycle-list"></div>
-        </div>
-      </section>
-
-      <!-- 8. 兴趣/目标/财务/阅读 -->
-      <section id="goals" class="section">
-        <div class="card">
-          <h2>🎯 人生目标 / 财务 / 阅读</h2>
-          <div class="row">
-            <select id="goal-type">
-              <option value="目标">人生目标</option>
-              <option value="财务">个人财务</option>
-              <option value="阅读">阅读管理</option>
-              <option value="兴趣">兴趣技能</option>
-            </select>
-            <input id="goal-title" placeholder="内容（如：储蓄 RM500 / 读完第2章）" />
-            <button class="btn sm" onclick="addGoal()">添加</button>
-          </div>
-          <div id="goal-list"></div>
-        </div>
-      </section>
-
-      <!-- 9. 每周人生报告 -->
-      <section id="report" class="section">
-        <div class="card">
-          <h2>📊 每周人生报告</h2>
-          <div id="report-body" class="muted"></div>
-        </div>
-      </section>
-
-      <!-- 10. AI 助手 & 人物陪伴 -->
-      <section id="ai" class="section">
-        <div class="card">
-          <h2>💫 AI 人物陪伴（独立记忆隔离）</h2>
-          <p class="muted">免责声明：本模块为本地模拟互动，并非游戏官方服务；请仅使用官方授权或自有素材，勿公开分发。</p>
-          <div class="row" style="margin-top:8px;">
-            <select id="char-select" onchange="renderChat()">
-              <option value="shen">沈星回（《恋与深空》）</option>
-              <option value="xiao">萧逸（《光与夜之恋》）</option>
-            </select>
-            <label class="muted" style="display:flex;align-items:center;gap:6px;">
-              <input type="checkbox" id="char-mem-toggle" onchange="toggleCharMem()" />
-              开启该人物长期记忆
-            </label>
-            <select id="char-img-mode" onchange="saveState()">
-              <option value="standee">官方原版立绘（占位标签）</option>
-              <option value="chibi">官方 Q 版（占位标签）</option>
-              <option value="custom">自定义上传图</option>
-            </select>
-            <input type="file" accept="image/*" onchange="uploadCharImg(this)" style="max-width:210px;" />
-          </div>
-          <div id="char-preview" class="muted" style="margin-bottom:8px;"></div>
-          <div id="chat-box" class="chat-box"></div>
-          <div class="row">
-            <input id="chat-input" placeholder="发一句早安、学习打卡或休息提醒..." />
-            <button class="btn sm" onclick="sendChat()">发送</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 11. 设置与备份 -->
-      <section id="settings" class="section">
-        <div class="card">
-          <h2>💾 数据备份、恢复与旧数据迁移</h2>
-          <div class="row">
-            <button class="btn sm" onclick="exportBackup()">导出完整 JSON 备份</button>
-            <input type="file" accept=".json" onchange="importBackup(this)" style="max-width:240px;" />
-            <button class="btn ghost sm" onclick="migrateLegacy()">检查并备份旧 studybloom 数据</button>
-          </div>
-          <div id="backup-log" class="muted"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const MAIN_KEY = 'mylife_v1_state';
-    const HEALTH_KEY = 'mylife_v1_health_isolated';
-    const LEGACY_KEYS = ['studybloom-v1', 'studybloom_data', 'studybloom_v2_data'];
-
-    const i18n = {
-      zh: { title: 'My Life 🌷', sub: 'StudyBloom Personal OS', notifyOn: '通知已开启', notifyOff: '通知未开启' },
-      en: { title: 'My Life 🌷', sub: 'StudyBloom Personal OS', notifyOn: 'Alerts On', notifyOff: 'Alerts Off' },
-      ms: { title: 'My Life 🌷', sub: 'StudyBloom Personal OS', notifyOn: 'Notifikasi Aktif', notifyOff: 'Notifikasi Off' }
-    };
-
-    const baseCurriculum = {
-      accounting: {
-        name: '会计 Accounting',
-        stages: [
-          { stage: '高一 Stage 1 (Chp 1–3)', topics: ['组织类型：营利/非营利、独资/合伙/有限公司', 'SOPL & SOFP，Assets = Liabilities + Equity', 'Invoice / Debit Note / Credit Note / Receipt'] },
-          { stage: '高一 Stage 2–5 (Chp 4–12)', topics: ['8步会计循环与 Dr/Cr 复式记账', '现金账/零用金/坏账/统制账', '期末调整与 11 项会计原则'] }
-        ]
-      },
-      business: {
-        name: '商业 Business',
-        stages: [
-          { stage: 'Chp 1 Introduction to the Types of Organisation', topics: ['组织形式 ≠ 商业活动', '制造/贸易/服务与公营/非政府部门分类'] }
-        ]
-      },
-      geography: {
-        name: '地理 Geography',
-        stages: [{ stage: '待补充章节', topics: ['后续贴入课程大纲、地图图表与错题归因'] }]
-      },
-      math: {
-        name: '高一数学 Math',
-        stages: [
-          { stage: '第 1 章解题 SOP', topics: ['5 分钟试做 → 单行提示 → 错因归因（概念/计算/审题）→ 完整步骤'] }
-        ]
-      }
-    };
-
-    const defaultState = {
-      lang: 'zh',
-      dark: false,
-      clockAnalog: false,
-      hiddenWidgets: [],
-      widgetOrder: ['clock', 'study', 'companion', 'quick', 'layout'],
-      widgetSpans: { clock: 'span-4', study: 'span-4', companion: 'span-4', quick: 'span-8', layout: 'span-4' },
-      todos: [{ id: 1, text: '完成高一数学第 1 章例题复盘', done: false }],
-      events: [{ id: 1, title: '阶段测验', date: '2027-02-01', repeat: 'none' }],
-      habits: [{ id: 1, name: '词根拼字 10 分钟', streak: 2 }],
-      moods: [{ id: 1, mood: '平静', note: '把 StudyBloom 升级成 My Life', time: '今天' }],
-      goals: [{ id: 1, type: '目标', title: '完成 Senior 1–3 三语题库整理' }],
-      resources: [{ id: 1, subject: '高一数学', title: '第 1 章导读', yt: '', note: '5分钟试做 → 单行提示 → 错因归因 → 完整步骤' }],
-      customCurriculum: {},
-      quizItems: [
-        { type: 'mcq', q: 'ax² + bx + c = 0 (a ≠ 0) 属于？', opts: ['一次方程', '一元二次方程', '反比例函数'], ans: 1, exp: '最高次数为 2 的整式方程。' },
-        { type: 'tf', q: '判断题：Persamaan Kuadratik 在英文中是 Quadratic Equation。', opts: ['正确', '错误'], ans: 0, exp: '三语对应正确。' },
-        { type: 'fill', q: '填空：词根 ject 的核心含义是？', ans: '投', exp: 'inject / eject / project / reject 都与“投/射”有关。' }
-      ],
-      rootGroups: [
-        { root: 'ject = 投', words: [['inject', '注射'], ['eject', '弹出'], ['project', '投射'], ['reject', '拒绝']] },
-        { root: 'port = 搬运', words: [['export', '出口'], ['import', '进口'], ['transport', '运输']] }
-      ],
-      mistakes: [],
-      wordErrors: [],
-      examScore: null,
-      activeSubject: 'accounting',
-      chars: {
-        shen: { memoryEnabled: true, imgMode: 'standee', customImg: '', chats: [{ role: 'ai', text: '早安，今天也按节奏推进一小步就好。' }] },
-        xiao: { memoryEnabled: true, imgMode: 'standee', customImg: '', chats: [{ role: 'ai', text: '累了就歇会儿，记得喝水再继续。' }] }
-      }
-    };
-
-    let state = loadState();
-    let healthData = JSON.parse(localStorage.getItem(HEALTH_KEY) || '[]');
-    let activeTile = null;
-    let pomoSec = 1500;
-    let pomoTimer = null;
-
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(MAIN_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed,
-          widgetSpans: { ...defaultState.widgetSpans, ...(parsed.widgetSpans || {}) },
-          chars: { ...structuredClone(defaultState.chars), ...(parsed.chars || {}) }
-        };
-      } catch {
-        return structuredClone(defaultState);
-      }
-    }
-
-    function saveState(skipRender = false) {
-      localStorage.setItem(MAIN_KEY, JSON.stringify(state));
-      localStorage.setItem(HEALTH_KEY, JSON.stringify(healthData));
-      if (!skipRender) renderAll();
-    }
-
-    function toggleDrawer(force) {
-      const sb = document.getElementById('sidebar');
-      const bd = document.getElementById('backdrop');
-      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
-      sb.classList.toggle('open', open);
-      bd.classList.toggle('show', open);
-    }
-
-    function go(id, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === id));
-      document.getElementById('page-title').textContent = btn?.textContent || id;
-      toggleDrawer(false);
-    }
-
-    function setLang(lang) { state.lang = lang; saveState(); }
-    function toggleTheme() { state.dark = !state.dark; saveState(); }
-    function toggleClockMode() { state.clockAnalog = !state.clockAnalog; saveState(); }
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clock-digital').textContent = now.toTimeString().slice(0, 8);
-      const s = now.getSeconds(), m = now.getMinutes(), h = now.getHours() % 12;
-      document.getElementById('s-hand').style.transform = `rotate(${s * 6}deg)`;
-      document.getElementById('m-hand').style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
-      document.getElementById('h-hand').style.transform = `rotate(${h * 30 + m * 0.5}deg)`;
-    }
-
-    async function requestNotify() {
-      if (!('Notification' in window)) return toast('当前浏览器不支持系统通知');
-      const p = await Notification.requestPermission();
-      document.getElementById('notify-status').textContent = p === 'granted' ? i18n[state.lang].notifyOn : i18n[state.lang].notifyOff;
-      if (p === 'granted') new Notification('My Life 🌷', { body: '前台通知已启用（后台提醒受限于浏览器/设备策略）。' });
-    }
-
-    function sendReminder(title, body) {
-      toast(`${title}：${body}`);
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(`My Life · ${title}`, { body });
-      }
-    }
-
-    // Bento 拖拽、宽窄、显隐
-    function initBentoDnD() {
-      const grid = document.getElementById('bento-grid');
-      let draggedId = null;
-      grid.querySelectorAll('.card[data-widget]').forEach(card => {
-        card.addEventListener('dragstart', () => { draggedId = card.dataset.widget; card.classList.add('dragging'); });
-        card.addEventListener('dragend', () => { card.classList.remove('dragging'); });
-        card.addEventListener('dragover', e => e.preventDefault());
-        card.addEventListener('drop', e => {
-          e.preventDefault();
-          const targetId = card.dataset.widget;
-          if (!draggedId || draggedId === targetId) return;
-          const order = [...state.widgetOrder];
-          const from = order.indexOf(draggedId);
-          const to = order.indexOf(targetId);
-          order.splice(from, 1);
-          order.splice(to, 0, draggedId);
-          state.widgetOrder = order;
-          saveState();
-          toast('已保存 Bento 布局');
-        });
-      });
-    }
-
-    function cycleSpan(id) {
-      const seq = ['span-4', 'span-6', 'span-8', 'span-12'];
-      const cur = state.widgetSpans[id] || 'span-4';
-      state.widgetSpans[id] = seq[(seq.indexOf(cur) + 1) % seq.length];
-      saveState();
-    }
-
-    function resetBento() {
-      state.widgetOrder = [...defaultState.widgetOrder];
-      state.widgetSpans = { ...defaultState.widgetSpans };
-      state.hiddenWidgets = [];
-      saveState();
-      toast('已恢复默认布局');
-    }
-
-    function toggleWidget(id) {
-      state.hiddenWidgets = state.hiddenWidgets.includes(id)
-        ? state.hiddenWidgets.filter(x => x !== id)
-        : [...state.hiddenWidgets, id];
-      saveState();
-    }
-
-    function addTodoFromDash() {
-      const el = document.getElementById('dash-todo-input');
-      if (!el.value.trim()) return;
-      state.todos.unshift({ id: Date.now(), text: el.value.trim(), done: false });
-      el.value = '';
-      saveState();
-    }
-
-    function toggleTodo(id) {
-      const t = state.todos.find(x => x.id === id);
-      if (t) t.done = !t.done;
-      saveState();
-    }
-
-    function rolloverTodos() {
-      const undone = state.todos.filter(t => !t.done);
-      state.todos = [...undone, ...state.todos.filter(t => t.done)];
-      saveState();
-      toast(`已将 ${undone.length} 项未完成任务置顶顺延`);
-    }
-
-    function startPomo() {
-      if (pomoTimer) return;
-      pomoTimer = setInterval(() => {
-        if (pomoSec > 0) { pomoSec--; renderPomo(); }
-        else { pausePomo(); sendReminder('专注完成', '休息 5 分钟吧！'); }
-      }, 1000);
-    }
-    function pausePomo() { clearInterval(pomoTimer); pomoTimer = null; }
-    function resetPomo() { pausePomo(); pomoSec = 1500; renderPomo(); }
-    function renderPomo() {
-      const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
-      const s = String(pomoSec % 60).padStart(2, '0');
-      document.getElementById('pomo-display').textContent = `${m}:${s}`;
-    }
-
-    function addEvent() {
-      const title = document.getElementById('ev-title').value.trim();
-      const date = document.getElementById('ev-date').value;
-      const repeat = document.getElementById('ev-repeat').value;
-      if (!title || !date) return;
-      state.events.push({ id: Date.now(), title, date, repeat });
-      document.getElementById('ev-title').value = '';
-      saveState();
-    }
-
-    function renderCurriculum(key = state.activeSubject || 'accounting') {
-      state.activeSubject = key;
-      localStorage.setItem(MAIN_KEY, JSON.stringify(state));
-      const subj = baseCurriculum[key] || { name: key, stages: [] };
-      const customStages = state.customCurriculum[key] || [];
-      const allStages = [...subj.stages, ...customStages];
-      document.getElementById('curriculum-box').innerHTML = allStages.map(s => `
-        <div class="card" style="padding:12px;margin-top:8px;">
-          <span class="pill">${subj.name}</span>
-          <strong>${s.stage}</strong>
-          <ul style="margin:8px 0 0 18px;line-height:1.6;">
-            ${s.topics.map(t => `<li>${t}</li>`).join('')}
-          </ul>
-        </div>
-      `).join('');
-    }
-
-    function addCustomChapter() {
-      const key = document.getElementById('new-subj-key').value;
-      const stage = document.getElementById('new-stage-name').value.trim();
-      const topics = document.getElementById('new-topics-text').value.split('\n').map(x => x.trim()).filter(Boolean);
-      if (!stage || !topics.length) return toast('请填写章节名与至少一条内容');
-      state.customCurriculum[key] = state.customCurriculum[key] || [];
-      state.customCurriculum[key].push({ stage, topics });
-      document.getElementById('new-stage-name').value = '';
-      document.getElementById('new-topics-text').value = '';
-      saveState();
-      renderCurriculum(key);
-      toast('已保存新章节');
-    }
-
-    function exportCurriculumJson() {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), customCurriculum: state.customCurriculum }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'studybloom-custom-curriculum.json';
-      a.click();
-    }
-
-    function renderQuiz(isMock = false) {
-      const box = document.getElementById('quiz-box');
-      box.innerHTML = state.quizItems.map((item, i) => {
-        if (item.type === 'fill') {
-          return `<div class="card" style="padding:12px;"><strong>${i + 1}. ${item.q}</strong><div class="row" style="margin-top:6px;"><input id="q-fill-${i}" placeholder="输入答案" /></div></div>`;
-        }
-        return `<div class="card" style="padding:12px;"><strong>${i + 1}. ${item.q}</strong><div class="row" style="margin-top:6px;">${
-          (item.opts || []).map((o, oi) => `<label><input type="radio" name="q-${i}" value="${oi}" /> ${o}</label>`).join('')
-        }</div></div>`;
-      }).join('');
-      if (isMock) document.getElementById('quiz-result').textContent = '模拟考试模式已开启，完成后点击「提交评分」。';
-    }
-
-    function addQuizItem() {
-      const type = document.getElementById('new-q-type').value;
-      const q = document.getElementById('new-q-text').value.trim();
-      const optsRaw = document.getElementById('new-q-opts').value.trim();
-      const ansRaw = document.getElementById('new-q-ans').value.trim();
-      const exp = document.getElementById('new-q-exp').value.trim() || '暂无解析';
-      if (!q || !ansRaw) return toast('请填写题干和答案');
-      const item = type === 'fill'
-        ? { type, q, ans: ansRaw, exp }
-        : { type, q, opts: (optsRaw || '正确/错误').split('/').map(s => s.trim()), ans: Number(ansRaw) || 0, exp };
-      state.quizItems.push(item);
-      document.getElementById('new-q-text').value = '';
-      document.getElementById('new-q-opts').value = '';
-      document.getElementById('new-q-ans').value = '';
-      document.getElementById('new-q-exp').value = '';
-      saveState();
-      renderQuiz();
-      toast('已加入题库');
-    }
-
-    function gradeQuiz() {
-      let score = 0;
-      state.quizItems.forEach((item, i) => {
-        let ok = false, userAns = '';
-        if (item.type === 'fill') {
-          userAns = (document.getElementById(`q-fill-${i}`)?.value || '').trim();
-          ok = userAns.toLowerCase() === String(item.ans).toLowerCase();
-        } else {
-          const picked = document.querySelector(`input[name="q-${i}"]:checked`);
-          userAns = picked ? item.opts[picked.value] : '未作答';
-          ok = picked && Number(picked.value) === Number(item.ans);
-        }
-        if (ok) score++;
-        else state.mistakes.unshift({ id: Date.now() + i, q: item.q, userAns, exp: item.exp });
-      });
-      state.examScore = `${score}/${state.quizItems.length}`;
-      document.getElementById('quiz-result').textContent = `得分：${state.examScore}（错题已自动收录）`;
-      saveState();
-    }
-
-    function addRootGroup() {
-      const root = document.getElementById('new-root-name').value.trim();
-      const raw = document.getElementById('new-root-words').value.trim();
-      if (!root || !raw) return;
-      const words = raw.split(';').map(p => p.split(':').map(x => x.trim())).filter(x => x[0]);
-      if (!words.length) return;
-      state.rootGroups.unshift({ root, words });
-      document.getElementById('new-root-name').value = '';
-      document.getElementById('new-root-words').value = '';
-      saveState();
-      buildWordGame();
-      toast('已添加词根组');
-    }
-
-    function buildWordGame() {
-      const ratio = parseFloat(document.getElementById('ratio-sel').value);
-      const pool = state.rootGroups.flatMap(g => g.words);
-      const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
-      const area = document.getElementById('word-game');
-      area.innerHTML = '';
-      activeTile = null;
-      picked.forEach(([w, m]) => {
-        const cleanW = w.toLowerCase().replace(/[^a-z]/g, '');
-        if (!cleanW) return;
-        const row = document.createElement('div');
-        row.className = 'tiles';
-        row.innerHTML = `<span class="pill">${m}</span>`;
-        const pre = new Set([...Array(cleanW.length).keys()].sort(() => Math.random() - 0.5).slice(0, Math.floor(cleanW.length * ratio)));
-        cleanW.split('').forEach((ch, idx) => {
-          const inp = document.createElement('input');
-          inp.className = 'tile'; inp.maxLength = 1;
-          inp.dataset.ans = ch; inp.dataset.word = cleanW; inp.dataset.meaning = m;
-          if (pre.has(idx)) { inp.value = ch.toUpperCase(); inp.readOnly = true; inp.classList.add('prefill'); }
-          inp.onfocus = () => activeTile = inp;
-          row.appendChild(inp);
-        });
-        area.appendChild(row);
-      });
-    }
-
-    function buildKeypad() {
-      const kp = document.getElementById('keypad');
-      kp.innerHTML = '';
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(ch => {
-        const b = document.createElement('button');
-        b.className = 'key'; b.textContent = ch;
-        b.onclick = () => {
-          if (!activeTile || activeTile.readOnly) return;
-          activeTile.value = ch;
-          const tiles = [...document.querySelectorAll('.tile:not([readonly])')];
-          const next = tiles[tiles.indexOf(activeTile) + 1];
-          if (next) { next.focus(); activeTile = next; }
-        };
-        kp.appendChild(b);
-      });
-    }
-
-    function hintWordGame() {
-      const target = [...document.querySelectorAll('.tile:not([readonly])')].find(t => t.value.toLowerCase() !== t.dataset.ans);
-      if (target) { target.value = target.dataset.ans.toUpperCase(); target.classList.add('ok'); }
-    }
-
-    function checkWordGame() {
-      [...document.querySelectorAll('#word-game .tiles')].forEach(row => {
-        const tiles = [...row.querySelectorAll('.tile')];
-        const word = tiles[0].dataset.word, meaning = tiles[0].dataset.meaning;
-        const typed = tiles.map(t => t.value.toLowerCase()).join('');
-        const ok = typed === word;
-        tiles.forEach(t => { t.classList.remove('ok', 'bad'); t.classList.add(ok ? 'ok' : 'bad'); });
-        if (!ok) state.wordErrors.unshift({ word, meaning, typed });
-      });
-      saveState();
-    }
-
-    function addResource() {
-      const subject = document.getElementById('res-subject').value.trim() || '通用';
-      const title = document.getElementById('res-title').value.trim();
-      const yt = document.getElementById('res-yt').value.trim();
-      const note = document.getElementById('res-note').value.trim();
-      if (!title && !note) return;
-      state.resources.unshift({ id: Date.now(), subject, title: title || '笔记', yt, note });
-      document.getElementById('res-title').value = '';
-      document.getElementById('res-yt').value = '';
-      document.getElementById('res-note').value = '';
-      saveState();
-    }
-
-    function ytEmbed(url) {
-      if (!url) return '';
-      const m = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/) || url.match(/^([A-Za-z0-9_-]{6,})$/);
-      return m ? `<iframe width="100%" height="220" style="border-radius:12px;margin-top:8px;" src="https://www.youtube.com/embed/${m[1]}" allowfullscreen></iframe>` : '';
-    }
-
-    function addHabit() { const v = document.getElementById('habit-name').value.trim(); if (!v) return; state.habits.push({ id: Date.now(), name: v, streak: 1 }); document.getElementById('habit-name').value = ''; saveState(); }
-    function addMood() { const mood = document.getElementById('mood-val').value, note = document.getElementById('mood-note').value.trim(); if (!note) return; state.moods.unshift({ id: Date.now(), mood, note, time: new Date().toLocaleDateString() }); document.getElementById('mood-note').value = ''; saveState(); }
-    function addCycle() { const date = document.getElementById('cycle-date').value, note = document.getElementById('cycle-note').value.trim(); if (!date) return; healthData.unshift({ id: Date.now(), date, note }); saveState(); }
-    function addGoal() { const type = document.getElementById('goal-type').value, title = document.getElementById('goal-title').value.trim(); if (!title) return; state.goals.unshift({ id: Date.now(), type, title }); document.getElementById('goal-title').value = ''; saveState(); }
-
-    function renderChat() {
-      const cid = document.getElementById('char-select').value;
-      const c = state.chars[cid];
-      document.getElementById('char-mem-toggle').checked = c.memoryEnabled;
-      document.getElementById('char-img-mode').value = c.imgMode;
-      document.getElementById('widget-char-name').innerHTML = `<strong>${cid === 'shen' ? '沈星回' : '萧逸'}</strong> · ${c.memoryEnabled ? '独立记忆开启' : '记忆已关闭'}`;
-      document.getElementById('char-preview').innerHTML = c.customImg
-        ? `<img src="${c.customImg}" alt="custom" style="max-height:90px;border-radius:10px;" />`
-        : `当前素材模式：${c.imgMode}`;
-      document.getElementById('chat-box').innerHTML = c.chats.map(m => `<div class="msg ${m.role}">${m.text}</div>`).join('');
-    }
-
-    function toggleCharMem() {
-      const cid = document.getElementById('char-select').value;
-      state.chars[cid].memoryEnabled = document.getElementById('char-mem-toggle').checked;
-      saveState();
-    }
-
-    function uploadCharImg(input) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const cid = document.getElementById('char-select').value;
-        state.chars[cid].customImg = reader.result;
-        state.chars[cid].imgMode = 'custom';
-        saveState();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function sendChat() {
-      const cid = document.getElementById('char-select').value;
-      const inp = document.getElementById('chat-input');
-      const text = inp.value.trim();
-      if (!text) return;
-      const c = state.chars[cid];
-      c.chats.push({ role: 'user', text });
-      const memNote = c.memoryEnabled ? '（已记入独立记忆）' : '（未写入长期记忆）';
-      c.chats.push({ role: 'ai', text: `收到你的「${text}」${memNote}。别忘了定时休息。` });
-      inp.value = '';
-      saveState();
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify({ state, healthData }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `mylife-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      document.getElementById('backup-log').textContent = '已导出完整 JSON 备份（含自定义课程库与独立健康区）。';
-    }
-
-    function importBackup(input) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const data = JSON.parse(reader.result);
-        if (data.state) state = { ...structuredClone(defaultState), ...data.state };
-        if (Array.isArray(data.healthData)) healthData = data.healthData;
-        saveState();
-        renderQuiz();
-        buildWordGame();
-        document.getElementById('backup-log').textContent = '备份恢复完成。';
-      };
-      reader.readAsText(file);
-    }
-
-    function migrateLegacy() {
-      const found = {};
-      LEGACY_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v) found[k] = v; });
-      localStorage.setItem('mylife_legacy_snapshot', JSON.stringify(found));
-      document.getElementById('backup-log').textContent = `已快照备份旧键：${Object.keys(found).join(', ') || '无'}`;
-    }
-
-    function renderAll() {
-      document.body.classList.toggle('dark', !!state.dark);
-      document.getElementById('lang-select').value = state.lang;
-      document.getElementById('brand-sub').textContent = i18n[state.lang].sub;
-      document.getElementById('clock-digital').style.display = state.clockAnalog ? 'none' : 'block';
-      document.getElementById('clock-analog').style.display = state.clockAnalog ? 'block' : 'none';
-
-      // Bento 排序、宽窄与显隐
-      const grid = document.getElementById('bento-grid');
-      const widgets = [...grid.querySelectorAll('[data-widget]')];
-      state.widgetOrder.forEach(id => {
-        const el = grid.querySelector(`[data-widget="${id}"]`);
-        if (el) grid.appendChild(el);
-      });
-      widgets.forEach(w => {
-        const id = w.dataset.widget;
-        w.className = `card ${state.widgetSpans[id] || 'span-4'}`;
-        w.style.display = state.hiddenWidgets.includes(id) ? 'none' : '';
-      });
-      document.getElementById('widget-toggles').innerHTML = widgets.map(w => {
-        const id = w.dataset.widget;
-        const shown = !state.hiddenWidgets.includes(id);
-        return `<label style="display:block;margin-bottom:6px;"><input type="checkbox" ${shown ? 'checked' : ''} onchange="toggleWidget('${id}')" /> ${id}</label>`;
-      }).join('');
-
-      const done = state.todos.filter(t => t.done).length;
-      const rate = state.todos.length ? Math.round((done / state.todos.length) * 100) : 0;
-      document.getElementById('dash-todo-rate').textContent = `${rate}%`;
-      document.getElementById('dash-mistakes').textContent = state.mistakes.length;
-      document.getElementById('dash-word-err').textContent = state.wordErrors.length;
-      document.getElementById('dash-exam').textContent = state.examScore || '--';
-
-      document.getElementById('dash-todo-list').innerHTML = state.todos.map(t => `
-        <div class="list-item"><label><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo(${t.id})" /> ${t.text}</label></div>
-      `).join('');
-
-      document.getElementById('ev-list').innerHTML = state.events.map(e => `
-        <div class="list-item"><span><strong>${e.title}</strong> · ${e.date}</span><span class="pill">${e.repeat}</span></div>
-      `).join('');
-
-      document.getElementById('mistake-list').innerHTML = state.mistakes.length
-        ? state.mistakes.map(m => `<div class="list-item"><div><strong>${m.q}</strong><div class="muted">你的作答：${m.userAns} · 解析：${m.exp}</div></div></div>`).join('')
-        : '<p class="muted">暂无错题</p>';
-
-      document.getElementById('roots-box').innerHTML = state.rootGroups.map(g => `
-        <div class="card" style="padding:12px;"><span class="pill">${g.root}</span>${g.words.map(([w, m]) => `<div class="list-item"><strong>${w}</strong><span>${m}</span></div>`).join('')}</div>
-      `).join('');
-
-      document.getElementById('res-list').innerHTML = state.resources.map(r => `
-        <div class="card"><span class="pill">${r.subject}</span><strong>${r.title}</strong><p class="muted" style="margin-top:6px;white-space:pre-line;">${r.note}</p>${ytEmbed(r.yt)}</div>
-      `).join('');
-
-      document.getElementById('habit-list').innerHTML = state.habits.map(h => `<div class="list-item"><strong>${h.name}</strong><span class="pill">连续 ${h.streak} 天</span></div>`).join('');
-      document.getElementById('mood-list').innerHTML = state.moods.map(m => `<div class="list-item"><span><span class="pill">${m.mood}</span>${m.note}</span><span class="muted">${m.time}</span></div>`).join('');
-      document.getElementById('cycle-list').innerHTML = healthData.map(h => `<div class="list-item"><strong>${h.date}</strong><span>${h.note}</span></div>`).join('');
-      document.getElementById('goal-list').innerHTML = state.goals.map(g => `<div class="list-item"><span class="pill">${g.type}</span><strong>${g.title}</strong></div>`).join('');
-
-      document.getElementById('report-body').innerHTML = `
-        <p>待办完成率：<strong>${rate}%</strong></p>
-        <p>错题数：<strong>${state.mistakes.length}</strong>｜错词数：<strong>${state.wordErrors.length}</strong></p>
-        <p>习惯数：<strong>${state.habits.length}</strong>｜情绪记录：<strong>${state.moods.length}</strong></p>
-      `;
-
-      renderCurriculum(state.activeSubject || 'accounting');
-      renderChat();
-    }
-
-    initBentoDnD();
-    renderQuiz();
-    buildKeypad();
-    buildWordGame();
-    renderPomo();
-    renderAll();
-    updateClock();
-    setInterval(updateClock, 1000);
-  </script>
-</body>
-</html>
+            <input id="res-title" placeholder="标题
