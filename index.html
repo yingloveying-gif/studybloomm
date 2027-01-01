@@ -3,521 +3,556 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyBloom 学习花园 🌷</title>
+  <title>My Life 🌷 | StudyBloom</title>
   <style>
     :root {
-      --pink: #ffb7d5;
-      --pink-soft: #fff0f6;
-      --purple: #d8c2ff;
-      --purple-soft: #f5f0ff;
-      --mint: #b8f2e6;
-      --mint-soft: #effffb;
-      --cream: #fff3b0;
-      --cream-soft: #fffdf0;
-      --text: #4a3f55;
-      --muted: #7a6d85;
-      --white: #ffffff;
-      --shadow: 0 8px 24px rgba(176, 142, 204, 0.16);
+      --bg: #eef2ff;
+      --bg-grad: radial-gradient(circle at 12% 12%, #dbe4ff 0%, transparent 45%),
+                 radial-gradient(circle at 88% 18%, #e5dbff 0%, transparent 45%),
+                 radial-gradient(circle at 50% 95%, #f3d9fa 0%, transparent 50%),
+                 #f5f7ff;
+      --card: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(139, 92, 246, 0.18);
+      --text: #241b35;
+      --muted: #65597d;
+      --primary: #6d5dfc;
+      --primary-2: #a855f7;
+      --accent-soft: rgba(109, 93, 252, 0.12);
+      --ok: #10b981;
+      --bad: #ef4444;
+      --shadow: 0 12px 32px rgba(76, 29, 149, 0.10);
       --radius: 20px;
+    }
+
+    body.dark {
+      --bg: #0f0d1d;
+      --bg-grad: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.24) 0%, transparent 45%),
+                 radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+                 #0d0b18;
+      --card: rgba(26, 22, 48, 0.82);
+      --card-border: rgba(167, 139, 250, 0.24);
+      --text: #f3efff;
+      --muted: #b2a7cc;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-grad);
       color: var(--text);
-      background:
-        radial-gradient(circle at 10% 10%, var(--pink-soft) 0%, transparent 40%),
-        radial-gradient(circle at 90% 15%, var(--purple-soft) 0%, transparent 40%),
-        radial-gradient(circle at 15% 85%, var(--mint-soft) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, var(--cream-soft) 0%, transparent 45%),
-        #fdf9ff;
       min-height: 100vh;
-      padding: 16px;
+      backdrop-filter: blur(12px);
     }
 
-    .container {
-      max-width: 960px;
+    .layout {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
-    header {
-      background: linear-gradient(135deg, #ffe3ee, #ece0ff, #dcfff5);
-      border-radius: 28px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      text-align: center;
-      border: 2px solid rgba(255,255,255,0.8);
+    /* 统一侧边栏（桌面固定，手机/平板抽屉） */
+    .sidebar {
+      width: 256px;
+      flex-shrink: 0;
+      padding: 18px 14px;
+      background: var(--card);
+      border-right: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.25s ease;
     }
-    header h1 { font-size: 1.8rem; margin-bottom: 6px; letter-spacing: 0.5px; }
-    header p { color: var(--muted); font-size: 0.95rem; }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-    nav button {
-      border: none;
-      background: var(--white);
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(176, 142, 204, 0.14);
-      transition: all 0.2s ease;
-    }
-    nav button.active {
-      background: linear-gradient(135deg, #ff9ec4, #c5a3ff);
-      color: white;
-      transform: translateY(-2px);
-    }
-
-    .page { display: none; animation: fadeIn 0.25s ease; }
-    .page.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: rgba(255,255,255,0.92);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.9);
-      margin-bottom: 16px;
-    }
-    .card h2 { font-size: 1.2rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-    .card h3 { font-size: 1.05rem; margin: 10px 0 6px; }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-right: 6px;
-      margin-bottom: 6px;
-    }
-    .b-pink { background: #ffe4ef; color: #b54572; }
-    .b-purple { background: #efe6ff; color: #6e45b5; }
-    .b-mint { background: #dafbf2; color: #267d6a; }
-    .b-cream { background: #fff4c2; color: #8c6d1f; }
-
-    .progress-wrap {
-      background: #f1e9f7;
-      border-radius: 999px;
-      height: 14px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff9ec4, #c5a3ff, #7ce8d0);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .lang-box {
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 8px;
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
-    .lang-zh { background: var(--pink-soft); }
-    .lang-en { background: var(--purple-soft); }
-    .lang-bm { background: var(--mint-soft); }
-
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .brand {
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(109,93,252,0.18), rgba(168,85,247,0.18));
+      border: 1px solid var(--card-border);
       margin-bottom: 12px;
     }
-    input, select {
-      flex: 1;
-      min-width: 140px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1.5px solid #e4d8f2;
-      font-size: 0.95rem;
-      color: var(--text);
-      outline: none;
+    .brand h1 { font-size: 1.15rem; }
+    .brand p { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 12px 10px 6px;
     }
-    input:focus, select:focus { border-color: #c5a3ff; }
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 3px;
+    }
+    .nav-btn:hover { background: var(--accent-soft); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+    }
+
+    .main {
+      flex: 1;
+      padding: 18px;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+    .drawer-toggle {
+      display: none;
+      border: 1px solid var(--card-border);
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 29, 0.5);
+      z-index: 30;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 14px;
+    }
+    .bento .card { margin-bottom: 0; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card h2 { font-size: 1.05rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input, select, textarea {
+      flex: 1;
+      min-width: 130px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(255,255,255,0.65);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    body.dark input, body.dark select, body.dark textarea {
+      background: rgba(15, 13, 29, 0.65);
+    }
+    textarea { width: 100%; min-height: 76px; resize: vertical; }
 
     .btn {
       border: none;
-      padding: 10px 18px;
+      padding: 9px 14px;
       border-radius: 12px;
       font-weight: 600;
+      font-size: 0.86rem;
       cursor: pointer;
-      color: white;
-      background: linear-gradient(135deg, #ff9ec4, #c5a3ff);
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
     }
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      border-radius: 10px;
-    }
-    .btn-mint { background: linear-gradient(135deg, #74d9c3, #5bc0be); }
-    .btn-del { background: #ffccd5; color: #9e2a47; }
-
-    .task-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      background: #faf6ff;
-      margin-bottom: 8px;
-    }
-    .task-left { display: flex; align-items: center; gap: 10px; flex: 1; }
-    .task-item input[type="checkbox"] { flex: none; min-width: 18px; width: 18px; height: 18px; accent-color: #c5a3ff; }
-    .task-done { text-decoration: line-through; color: #a094ad; }
-
-    .quiz-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      border-radius: 12px;
-      border: 1.5px solid #e7dcf5;
-      background: white;
+    .btn.ghost {
+      background: var(--accent-soft);
       color: var(--text);
-      cursor: pointer;
-      font-size: 0.95rem;
+      border: 1px solid var(--card-border);
     }
-    .quiz-opt:hover { background: var(--purple-soft); }
-    .quiz-opt.correct { background: #dafbf2; border-color: #4dc4a8; color: #1c6b58; }
-    .quiz-opt.wrong { background: #ffe4ef; border-color: #ff8fb8; color: #9c2b59; }
+    .btn.sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 9px; }
 
-    .result-box {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--cream-soft);
-      font-size: 0.92rem;
-      line-height: 1.5;
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--primary);
+      margin-right: 6px;
     }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin: 24px 0 12px;
+    /* 模拟时钟 */
+    .clock-face {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      position: relative;
+      margin: 6px auto;
+      background: var(--accent-soft);
+    }
+    .hand {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: bottom center;
+      border-radius: 999px;
+    }
+    .hand.hour { width: 4px; height: 28px; background: var(--text); margin-left: -2px; }
+    .hand.min { width: 3px; height: 40px; background: var(--primary); margin-left: -1.5px; }
+    .hand.sec { width: 2px; height: 46px; background: var(--primary-2); margin-left: -1px; }
+
+    /* 拼字 */
+    .tiles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .tile {
+      width: 34px; height: 38px; text-align: center; font-weight: 700; text-transform: uppercase;
+      border-radius: 9px; border: 1.5px solid var(--card-border);
+    }
+    .tile.prefill { background: var(--accent-soft); }
+    .tile.ok { border-color: var(--ok); background: rgba(16,185,129,0.16); }
+    .tile.bad { border-color: var(--bad); background: rgba(239,68,68,0.16); }
+    .keypad { display: flex; flex-wrap: wrap; gap: 5px; }
+    .key {
+      width: 34px; height: 34px; border-radius: 9px;
+      border: 1px solid var(--card-border); background: var(--card); color: var(--text);
+      font-weight: 700; cursor: pointer;
+    }
+
+    /* 聊天 */
+    .chat-box {
+      max-height: 260px; overflow-y: auto; padding: 10px;
+      border-radius: 14px; border: 1px solid var(--card-border); margin-bottom: 10px;
+    }
+    .msg { padding: 8px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 0.9rem; }
+    .msg.user { background: var(--accent-soft); margin-left: 24px; }
+    .msg.ai { background: rgba(168,85,247,0.14); margin-right: 24px; }
+
+    .list-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; border: 1px solid var(--card-border); margin-bottom: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .drawer-toggle { display: inline-block; }
+      .sidebar {
+        position: fixed; left: 0; top: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .backdrop.show { display: block; }
+      .span-4, .span-6, .span-8 { grid-column: span 12; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🌷 StudyBloom 学习花园 ✨</h1>
-      <p>让学习像花朵一样慢慢成长 · Senior 1–3 高中三语综合学习平台</p>
-    </header>
-
-    <nav>
-      <button class="active" onclick="showPage('home', this)">🏡 总览花园</button>
-      <button onclick="showPage('courses', this)">📚 课程中心</button>
-      <button onclick="showPage('plan', this)">📅 每日计划</button>
-      <button onclick="showPage('quiz', this)">✏️ 互动练习</button>
-      <button onclick="showPage('mistakes', this)">📖 错题本</button>
-    </nav>
-
-    <!-- 总览页 -->
-    <section id="home" class="page active">
-      <div class="grid">
-        <div class="card">
-          <h2>🌸 今日任务进度</h2>
-          <p id="home-task-text">已完成 0 / 0 项任务</p>
-          <div class="progress-wrap"><div id="home-progress-bar" class="progress-bar"></div></div>
-          <p id="home-rate" style="color:var(--muted); font-size:0.9rem;">完成率：0%</p>
-        </div>
-        <div class="card">
-          <h2>⭐ 练习统计</h2>
-          <p>累计答题：<strong id="stat-total">0</strong> 题</p>
-          <p style="margin-top:6px;">答对题数：<strong id="stat-correct">0</strong> 题</p>
-          <p style="margin-top:6px;">待复习错题：<strong id="stat-mistakes">0</strong> 题</p>
-        </div>
+  <div id="backdrop" class="backdrop" onclick="toggleDrawer(false)"></div>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <h1>My Life 🌷</h1>
+        <p id="brand-sub">StudyBloom Personal OS</p>
       </div>
-      <div class="card">
-        <h2>✨ 快速开始</h2>
-        <span class="badge b-pink">Senior 1–3</span>
-        <span class="badge b-purple">中文 / English / BM</span>
-        <span class="badge b-mint">本地自动保存</span>
-        <span class="badge b-cream">SPM / UEC 备考方向</span>
-        <p style="margin-top:10px; line-height:1.6; color:var(--muted);">
-          点击上方导航栏即可切换模块。所有添加的每日计划、练习统计与错题记录都会自动保存在你的浏览器里，刷新页面也不会丢失！
-        </p>
-      </div>
-    </section>
+      <div class="nav-group-title">Core</div>
+      <button class="nav-btn active" data-sec="dashboard" onclick="go('dashboard', this)">Dashboard</button>
+      <button class="nav-btn" data-sec="time" onclick="go('time', this)">时间与专注</button>
+      <button class="nav-btn" data-sec="study" onclick="go('study', this)">StudyBloom 学习中心</button>
+      <button class="nav-btn" data-sec="vocab" onclick="go('vocab', this)">词根背词 + 拼字</button>
+      <button class="nav-btn" data-sec="resources" onclick="go('resources', this)">课程链接/视频/笔记</button>
 
-    <!-- 课程中心（中英马三语） -->
-    <section id="courses" class="page">
-      <div class="card">
-        <h2>📚 课程中心（中英马三语示例）</h2>
-        <span class="badge b-pink">Senior 1</span>
-        <span class="badge b-purple">数学 Mathematics</span>
-        <h3>一元二次方程 Quadratic Equation</h3>
-        <div class="lang-box lang-zh">
-          <strong>中文解释：</strong> 一元二次方程的标准形式是 ax² + bx + c = 0（其中 a ≠ 0）。可以使用因式分解、配方法或求根公式来求解。
-        </div>
-        <div class="lang-box lang-en">
-          <strong>English explanation:</strong> The standard form of a quadratic equation is ax² + bx + c = 0 (where a ≠ 0). It can be solved by factorization, completing the square, or the quadratic formula.
-        </div>
-        <div class="lang-box lang-bm">
-          <strong>Penerangan Bahasa Melayu:</strong> Bentuk am persamaan kuadratik ialah ax² + bx + c = 0 (dengan a ≠ 0). Ia boleh diselesaikan melalui pemfaktoran, penyempurnaan kuasa dua, atau rumus kuadratik.
-        </div>
-      </div>
-      <div class="card">
-        <h2>🧪 即将扩充科目</h2>
-        <p style="color:var(--muted); line-height:1.6;">
-          你可以随时在这里继续添加 Senior 1、Senior 2、Senior 3 的华文、English、Bahasa Melayu、高级数学、物理、化学、生物、历史、地理与会计笔记。
-        </p>
-      </div>
-    </section>
+      <div class="nav-group-title">Life & Growth</div>
+      <button class="nav-btn" data-sec="life" onclick="go('life', this)">日常/待办/习惯/情绪</button>
+      <button class="nav-btn" data-sec="health" onclick="go('health', this)">健康与经期管理</button>
+      <button class="nav-btn" data-sec="goals" onclick="go('goals', this)">兴趣/目标/财务/阅读</button>
+      <button class="nav-btn" data-sec="report" onclick="go('report', this)">每周人生报告</button>
 
-    <!-- 每日计划 -->
-    <section id="plan" class="page">
-      <div class="card">
-        <h2>📅 添加今日学习任务</h2>
-        <div class="form-row">
-          <select id="task-subject">
-            <option value="数学">数学 Math</option>
-            <option value="华文">华文 Chinese</option>
-            <option value="English">English</option>
-            <option value="Bahasa Melayu">Bahasa Melayu</option>
-            <option value="科学">科学 Science</option>
-            <option value="历史">历史 History</option>
+      <div class="nav-group-title">AI & Settings</div>
+      <button class="nav-btn" data-sec="ai" onclick="go('ai', this)">AI 助手 & 人物陪伴</button>
+      <button class="nav-btn" data-sec="settings" onclick="go('settings', this)">设置与备份</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="drawer-toggle" onclick="toggleDrawer()">☰</button>
+          <strong id="page-title">Dashboard</strong>
+          <span class="pill" id="notify-status">通知未开启</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="lang-select" onchange="setLang(this.value)" style="min-width:96px;">
+            <option value="zh">中文</option>
+            <option value="en">English</option>
+            <option value="ms">Bahasa Melayu</option>
           </select>
-          <input id="task-input" type="text" placeholder="输入学习内容，如：完成第1章练习5题" />
-          <input id="task-time" type="number" min="5" placeholder="预计分钟(如30)" style="max-width:150px;" />
-          <button class="btn" onclick="addTask()">+ 添加任务</button>
+          <button class="btn ghost sm" onclick="toggleTheme()">🌓 主题</button>
+          <button class="btn ghost sm" onclick="requestNotify()">🔔 通知</button>
         </div>
-        <div id="task-list"></div>
       </div>
-    </section>
 
-    <!-- 互动练习 -->
-    <section id="quiz" class="page">
-      <div class="card">
-        <h2>✏️ 互动练习（自动评分 + 错题收集）</h2>
-        <span class="badge b-purple" id="quiz-subject">数学</span>
-        <span class="badge b-mint" id="quiz-index">第 1 / 3 题</span>
-        <h3 id="quiz-question" style="margin:12px 0;"></h3>
-        <div id="quiz-options"></div>
-        <div id="quiz-result" class="result-box" style="display:none;"></div>
-        <button class="btn" style="margin-top:12px;" onclick="nextQuestion()">下一题 ➜</button>
-      </div>
-    </section>
-
-    <!-- 错题本 -->
-    <section id="mistakes" class="page">
-      <div class="card">
-        <h2>📖 我的错题本</h2>
-        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">在「互动练习」中答错的题目会自动收录到这里，掌握后可点击标记完成。</p>
-        <div id="mistake-list"></div>
-      </div>
-    </section>
-
-    <footer>
-      🌷 StudyBloom 学习花园 · 免费托管于 GitHub Pages
-    </footer>
-  </div>
-
-  <script>
-    // 本地存储读取与保存
-    const state = JSON.parse(localStorage.getItem('studybloom_data')) || {
-      tasks: [
-        { id: 1, subject: '数学', text: '复习一元二次方程标准形式', time: 20, done: false }
-      ],
-      total: 0,
-      correct: 0,
-      mistakes: []
-    };
-
-    function save() {
-      localStorage.setItem('studybloom_data', JSON.stringify(state));
-      renderAll();
-    }
-
-    function showPage(id, btn) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
-
-    // 每日计划
-    function addTask() {
-      const subject = document.getElementById('task-subject').value;
-      const text = document.getElementById('task-input').value.trim();
-      const time = document.getElementById('task-time').value || 30;
-      if (!text) return;
-      state.tasks.push({ id: Date.now(), subject, text, time, done: false });
-      document.getElementById('task-input').value = '';
-      save();
-    }
-
-    function toggleTask(id) {
-      const t = state.tasks.find(x => x.id === id);
-      if (t) t.done = !t.done;
-      save();
-    }
-
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(x => x.id !== id);
-      save();
-    }
-
-    // 互动题库
-    const questions = [
-      {
-        subject: '数学 Math',
-        q: '一元二次方程 ax² + bx + c = 0 中，哪个系数不能等于 0？',
-        options: ['a', 'b', 'c', 'a 和 b 都不能'],
-        answer: 0,
-        exp: '如果 a = 0，x² 项会消失，方程就会变成一元一次方程，所以必须满足 a ≠ 0。'
-      },
-      {
-        subject: 'English',
-        q: 'Choose the correct sentence:',
-        options: ['She go to school every day.', 'She goes to school every day.', 'She going to school every day.', 'She gone to school every day.'],
-        answer: 1,
-        exp: '第三人称单数 She 在一般现在时中，动词需要加 -s/-es，所以用 goes。'
-      },
-      {
-        subject: 'Bahasa Melayu',
-        q: 'Pilih imbuhan yang betul: Ali ____ buku di perpustakaan.',
-        options: ['bacaan', 'membaca', 'dibacakan', 'pembaca'],
-        answer: 1,
-        exp: '句意为“阿里在图书馆看书”，主动动作应使用动词 membaca。'
-      }
-    ];
-    let qIdx = 0;
-    let answered = false;
-
-    function renderQuiz() {
-      const item = questions[qIdx];
-      document.getElementById('quiz-subject').textContent = item.subject;
-      document.getElementById('quiz-index').textContent = `第 ${qIdx + 1} / ${questions.length} 题`;
-      document.getElementById('quiz-question').textContent = item.q;
-      const box = document.getElementById('quiz-options');
-      box.innerHTML = '';
-      item.options.forEach((opt, i) => {
-        const b = document.createElement('button');
-        b.className = 'quiz-opt';
-        b.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
-        b.onclick = () => checkAnswer(i, b);
-        box.appendChild(b);
-      });
-      document.getElementById('quiz-result').style.display = 'none';
-      answered = false;
-    }
-
-    function checkAnswer(idx, btn) {
-      if (answered) return;
-      answered = true;
-      const item = questions[qIdx];
-      state.total += 1;
-      const res = document.getElementById('quiz-result');
-      res.style.display = 'block';
-      if (idx === item.answer) {
-        btn.classList.add('correct');
-        state.correct += 1;
-        res.innerHTML = `<strong>🎉 回答正确！</strong><br>${item.exp}`;
-      } else {
-        btn.classList.add('wrong');
-        document.querySelectorAll('.quiz-opt')[item.answer].classList.add('correct');
-        res.innerHTML = `<strong>💡 再想想哦，正确答案是：${item.options[item.answer]}</strong><br>${item.exp}`;
-        if (!state.mistakes.some(m => m.q === item.q)) {
-          state.mistakes.push({
-            id: Date.now(),
-            subject: item.subject,
-            q: item.q,
-            wrong: item.options[idx],
-            correct: item.options[item.answer],
-            exp: item.exp
-          });
-        }
-      }
-      save();
-    }
-
-    function nextQuestion() {
-      qIdx = (qIdx + 1) % questions.length;
-      renderQuiz();
-    }
-
-    function removeMistake(id) {
-      state.mistakes = state.mistakes.filter(m => m.id !== id);
-      save();
-    }
-
-    function renderAll() {
-      const doneCount = state.tasks.filter(t => t.done).length;
-      const totalCount = state.tasks.length;
-      const rate = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-
-      document.getElementById('home-task-text').textContent = `已完成 ${doneCount} / ${totalCount} 项任务`;
-      document.getElementById('home-progress-bar').style.width = `${rate}%`;
-      document.getElementById('home-rate').textContent = `完成率：${rate}%`;
-      document.getElementById('stat-total').textContent = state.total;
-      document.getElementById('stat-correct').textContent = state.correct;
-      document.getElementById('stat-mistakes').textContent = state.mistakes.length;
-
-      const list = document.getElementById('task-list');
-      list.innerHTML = state.tasks.length ? '' : '<p style="color:var(--muted);">还没有任务，快来添加今天的第一个学习计划吧！</p>';
-      state.tasks.forEach(t => {
-        const div = document.createElement('div');
-        div.className = 'task-item';
-        div.innerHTML = `
-          <div class="task-left">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
-            <div>
-              <span class="badge b-purple">${t.subject}</span>
-              <span class="${t.done ? 'task-done' : ''}">${t.text}</span>
-              <small style="color:var(--muted); margin-left:6px;">(${t.time}分钟)</small>
+      <!-- 1. Bento Dashboard -->
+      <section id="dashboard" class="section active">
+        <div class="bento">
+          <div class="card span-4" data-widget="clock">
+            <div class="card-head">
+              <h2>🕒 时钟</h2>
+              <button class="btn ghost sm" onclick="toggleClockMode()">切换</button>
+            </div>
+            <div id="clock-digital" style="font-size:1.8rem;font-weight:800;text-align:center;"></div>
+            <div id="clock-analog" class="clock-face" style="display:none;">
+              <div id="h-hand" class="hand hour"></div>
+              <div id="m-hand" class="hand min"></div>
+              <div id="s-hand" class="hand sec"></div>
             </div>
           </div>
-          <button class="btn btn-sm btn-del" onclick="deleteTask(${t.id})">删除</button>
-        `;
-        list.appendChild(div);
-      });
 
-      const mList = document.getElementById('mistake-list');
-      mList.innerHTML = state.mistakes.length ? '' : '<p style="color:var(--muted);">太棒了，目前没有待复习的错题！🌷</p>';
-      state.mistakes.forEach(m => {
-        const div = document.createElement('div');
-        div.className = 'card';
-        div.style.background = '#fff7fa';
-        div.innerHTML = `
-          <span class="badge b-pink">${m.subject}</span>
-          <h3>${m.q}</h3>
-          <p style="font-size:0.9rem; margin:6px 0;">你的答案：<span style="color:#b54572;">${m.wrong}</span> ｜ 正确答案：<span style="color:#267d6a;"><strong>${m.correct}</strong></span></p>
-          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">解析：${m.exp}</p>
-          <button class="btn btn-sm btn-mint" onclick="removeMistake(${m.id})">✓ 我已掌握</button>
-        `;
-        mList.appendChild(div);
-      });
-    }
+          <div class="card span-4" data-widget="study">
+            <div class="card-head"><h2>📚 学习与错题</h2></div>
+            <p class="muted">待办完成率：<strong id="dash-todo-rate">0%</strong></p>
+            <p class="muted">错题本：<strong id="dash-mistakes">0</strong> · 错词：<strong id="dash-word-err">0</strong></p>
+            <p class="muted">最近考试得分：<strong id="dash-exam">--</strong></p>
+          </div>
 
-    renderQuiz();
-    renderAll();
-  </script>
-</body>
-</html>
+          <div class="card span-4" data-widget="companion">
+            <div class="card-head"><h2>✨ 人物挂件</h2></div>
+            <p id="widget-char-name"><strong>沈星回</strong> · 独立记忆开启</p>
+            <p class="muted" style="margin:6px 0;">非官方服务 · 素材需自行授权</p>
+            <button class="btn sm" onclick="go('ai')">进入独立空间</button>
+          </div>
+
+          <div class="card span-8" data-widget="quick">
+            <div class="card-head"><h2>⚡ 快速待办</h2></div>
+            <div class="row">
+              <input id="dash-todo-input" placeholder="添加今日待办..." />
+              <button class="btn sm" onclick="addTodoFromDash()">添加</button>
+            </div>
+            <div id="dash-todo-list"></div>
+          </div>
+
+          <div class="card span-4" data-widget="layout">
+            <div class="card-head"><h2>🧩 Bento 卡片开关</h2></div>
+            <div id="widget-toggles"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 时间与专注 -->
+      <section id="time" class="section">
+        <div class="card">
+          <h2>⏱️ 专注计时器（番茄钟）</h2>
+          <div style="font-size:2rem;font-weight:800;margin:8px 0;" id="pomo-display">25:00</div>
+          <div class="row">
+            <button class="btn sm" onclick="startPomo()">开始</button>
+            <button class="btn ghost sm" onclick="pausePomo()">暂停</button>
+            <button class="btn ghost sm" onclick="resetPomo()">重置</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>⏳ 倒数日与重复日程</h2>
+          <div class="row">
+            <input id="ev-title" placeholder="名称（如：统考/复盘）" />
+            <input id="ev-date" type="date" />
+            <select id="ev-repeat">
+              <option value="none">不重复</option>
+              <option value="daily">每天</option>
+              <option value="weekly">每周</option>
+            </select>
+            <button class="btn sm" onclick="addEvent()">添加</button>
+          </div>
+          <div id="ev-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. StudyBloom 学习中心 -->
+      <section id="study" class="section">
+        <div class="card">
+          <h2>🎓 Senior 1–3 互动练习 & 模拟考试</h2>
+          <p class="muted" id="trilingual-sample">CN: 一元二次方程 | EN: Quadratic Equation | BM: Persamaan Kuadratik</p>
+          <div id="quiz-box" style="margin-top:10px;"></div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn sm" onclick="gradeQuiz()">提交评分</button>
+            <button class="btn ghost sm" onclick="startMockExam()">开始模拟考试（3题）</button>
+          </div>
+          <div id="quiz-result" class="muted"></div>
+        </div>
+        <div class="card">
+          <h2>📕 错题本</h2>
+          <div id="mistake-list"></div>
+        </div>
+      </section>
+
+      <!-- 4. 词根背词 + 拼字 -->
+      <section id="vocab" class="section">
+        <div class="card">
+          <h2>🌱 词根词缀（ject / port）</h2>
+          <div id="roots-box"></div>
+        </div>
+        <div class="card">
+          <h2>🧩 拼字填词</h2>
+          <div class="row">
+            <select id="ratio-sel" onchange="buildWordGame()">
+              <option value="0.2">预设 20%</option>
+              <option value="0.35" selected>预设 35%</option>
+              <option value="0.5">预设 50%</option>
+              <option value="0">全空 0%</option>
+            </select>
+            <button class="btn sm" onclick="buildWordGame()">换一组</button>
+            <button class="btn ghost sm" onclick="checkWordGame()">检查</button>
+          </div>
+          <div id="word-game"></div>
+          <div class="keypad" id="keypad"></div>
+        </div>
+      </section>
+
+      <!-- 5. 课程链接/视频/笔记 -->
+      <section id="resources" class="section">
+        <div class="card">
+          <h2>🎬 课程链接、YouTube 嵌入与笔记</h2>
+          <div class="row">
+            <input id="res-subject" placeholder="科目（如：高一数学）" />
+            <input id="res-title" placeholder="标题" />
+            <input id="res-yt" placeholder="YouTube 链接或视频 ID（可选）" />
+          </div>
+          <textarea id="res-note" placeholder="笔记 / 重点 / 关联练习说明..."></textarea>
+          <button class="btn sm" style="margin-top:8px;" onclick="addResource()">保存资源</button>
+        </div>
+        <div id="res-list"></div>
+      </section>
+
+      <!-- 6. 日常/待办/习惯/情绪 -->
+      <section id="life" class="section">
+        <div class="card">
+          <h2>✅ 待办与习惯打卡</h2>
+          <div class="row">
+            <input id="habit-name" placeholder="习惯名称（如：早起/练琴）" />
+            <button class="btn sm" onclick="addHabit()">+ 习惯</button>
+          </div>
+          <div id="habit-list"></div>
+        </div>
+        <div class="card">
+          <h2>🌤️ 情绪日记</h2>
+          <div class="row">
+            <select id="mood-val">
+              <option value="开心">开心</option>
+              <option value="平静">平静</option>
+              <option value="疲惫">疲惫</option>
+              <option value="焦虑">焦虑</option>
+            </select>
+            <input id="mood-note" placeholder="写一句今天的心情..." />
+            <button class="btn sm" onclick="addMood()">记录</button>
+          </div>
+          <div id="mood-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. 健康与经期管理 -->
+      <section id="health" class="section">
+        <div class="card">
+          <h2>🩺 健康与经期管理（本地独立隔离区）</h2>
+          <p class="muted">提示：经期与健康记录独立存储在本地隔离键中，云端同步时需单独开启并绑定 user_id + RLS。</p>
+          <div class="row" style="margin-top:8px;">
+            <input id="cycle-date" type="date" />
+            <input id="cycle-note" placeholder="症状/睡眠/饮水备注" />
+            <button class="btn sm" onclick="addCycle()">保存记录</button>
+          </div>
+          <div id="cycle-list"></div>
+        </div>
+      </section>
+
+      <!-- 8. 兴趣/目标/财务/阅读 -->
+      <section id="goals" class="section">
+        <div class="card">
+          <h2>🎯 人生目标 / 财务 / 阅读</h2>
+          <div class="row">
+            <select id="goal-type">
+              <option value="目标">人生目标</option>
+              <option value="财务">个人财务</option>
+              <option value="阅读">阅读管理</option>
+              <option value="兴趣">兴趣技能</option>
+            </select>
+            <input id="goal-title" placeholder="内容（如：储蓄 RM500 / 读完第2章）" />
+            <button class="btn sm" onclick="addGoal()">添加</button>
+          </div>
+          <div id="goal-list"></div>
+        </div>
+      </section>
+
+      <!-- 9. 每周人生报告 -->
+      <section id="report" class="section">
+        <div class="card">
+          <h2>📊 每周人生报告</h2>
+          <div id="report-body" class="muted"></div>
+        </div>
+      </section>
+
+      <!-- 10. AI 助手 & 人物陪伴 -->
+      <section id="ai" class="section">
+        <div class="card">
+          <h2>💫 AI 人物陪伴（独立记忆隔离）</h2>
+          <p class="muted">免责声明：本模块为本地模拟互动，并非游戏官方服务；请仅使用官方授权或自有素材，勿公开分发。</p>
+          <div class="row" style="margin-top:8px;">
+            <select id="char-select" onchange="renderChat()">
+              <option value="shen">沈星回（《恋与深空》）</option>
+              <option value="xiao">萧逸（《光与夜之恋》）</option>
+            </select>
+            <label class="muted" style="display:flex;align-items:center;gap:6px;">
+              <input type="checkbox" id="char-mem-toggle" onchange="toggleCharMem()" />
+              开启该人物长期记忆
+            </label>
+            <select id="char-img-mode" onchange="saveState()">
+              <option value="standee">官方原版立绘（占位标签）</option>
+              <option value="chibi">官方 Q 版（占位标签）</option>
+              <option value="custom">自定义上传图</option>
+            </select>
+            <input type="file" accept="image/*" onchange="uploadCharImg(this)" style="max-width:210px;" />
+          </div>
+          <div id="char-preview" class="muted" style="margin-bottom:8px;"></div>
+          <div id="chat-box" class="chat-box"></div>
+          <div class="row">
+            <input id="chat-input" placeholder="发一句早安、学习打卡或休息提醒..." />
+            <button class="btn sm" onclick="sendChat()">发送</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. 设置与备份 -->
+      <section id="settings" class="section">
+        <div class="card">
+          <h2>💾 数据备份、恢复与旧数据迁移</h2>
+          <div class="row">
+            <button class="bt
